@@ -10,7 +10,13 @@ export const site = {
   location: 'México | Clientes en LATAM & USA',
   /** TODO: confirmar correo de contacto para el aviso de privacidad */
   contactEmail: 'contacto@neopoint.mx',
-  bookingUrl: 'https://cal.com/neopoint-agency-rq1nwu/neopoint-web-studio',
+  /** Funnel de AttractLeads: filtra al prospecto y luego muestra el Cal.com. Con el script de Base.astro abre en ventana sobre la página. */
+  bookingUrl: 'https://neopoint-1772577534837363689.attractleads.io/f/neopoint-agenda',
+  /** Subdominio del workspace Neopoint en AttractLeads (sale de ahí el script de embed). */
+  attractleadsOrigin: 'https://neopoint-1772577534837363689.attractleads.io',
+  /** Funnel «WhatsApp con filtro» (burbuja flotante) y número de respaldo si el script no carga. */
+  whatsappFunnel: 'neopoint-whatsapp',
+  whatsapp: '524611157374',
   foundingYear: 2021,
   social: {
     // Agrega aquí las URLs cuando estén disponibles

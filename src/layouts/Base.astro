@@ -20,6 +20,7 @@ interface Props {
   headerTone?: 'light' | 'dark';
 }
 
+const hasMetaPixel = Boolean(import.meta.env.PUBLIC_META_PIXEL);
 const { title, description, ogImage = '/og-neopoint.png', noindex = false, jsonLd = [], theme = 'light', headerTone = theme } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
@@ -97,6 +98,17 @@ const schemas = [organization, website, ...jsonLd];
       <slot />
     </main>
     <Footer />
+    {/* AttractLeads: burbuja «WhatsApp con filtro» y las ligas a /f/… (Agendar diagnóstico) abren en ventana sobre la página */}
+    <script
+      is:inline
+      async
+      src={`${site.attractleadsOrigin}/embed.js`}
+      data-funnel={site.whatsappFunnel}
+      data-mode="widget"
+      data-pixel={hasMetaPixel ? 'true' : undefined}
+      data-fallback-wa={site.whatsapp}
+      data-fallback-text="Hola, quiero información de Neopoint"
+    ></script>
     <script>
       // Cuadrícula al pasar el cursor en secciones claras: marca las secciones y sigue al ratón
       const dark = /(^|\s)(ink-glow|bg-ink|bg-\[#141414\])(\s|$)/;
