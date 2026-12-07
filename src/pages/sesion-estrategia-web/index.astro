@@ -11,7 +11,7 @@ import Logo from '../../components/ui/Logo.astro';
 import Button from '../../components/ui/Button.astro';
 import SectionHeading from '../../components/ui/SectionHeading.astro';
 import ClientsMarquee from '../../components/sections/ClientsMarquee.astro';
-import TestimonialVideo from '../../components/ui/TestimonialVideo.astro';
+import TestimonialCard from '../../components/ui/TestimonialCard.astro';
 import Faq from '../../components/ui/Faq.astro';
 import { getProjects } from '../../lib/portfolio';
 import { testimonials } from '../../data/home';
@@ -114,7 +114,7 @@ const cross = '<path d="M6 6l12 12M18 6 6 18" />';
 const googleUrl = (q: string) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;
 ---
 
-<Base {title} {description} noindex bare headerTone="dark">
+<Base {title} {description} noindex bare whatsappBubble={false} headerTone="dark">
   <!-- Barra mínima: logo y un solo botón -->
   <header class="absolute inset-x-0 top-0 z-40">
     <div class="container-x flex h-16 items-center justify-between text-white">
@@ -177,12 +177,9 @@ const googleUrl = (q: string) => `https://www.google.com/search?q=${encodeURICom
   <section class="py-20 sm:py-28" aria-labelledby="proof-title">
     <div class="container-x">
       <SectionHeading id="proof-title" eyebrow="No nos creas a nosotros. Búscalos." title="Ya tenían página. No les traía clientes. Hoy los encuentras en Google." description="Abre la búsqueda y compruébalo tú mismo." />
-      <div class="mt-14 space-y-20">
+      <div class="mt-14 space-y-8">
         {cases.map(({ p, search }) => (
-          <div class="reveal">
-            <p class="mb-5 text-sm font-medium text-muted">{p!.data.title} · {p!.data.sector.split(' · ')[1] ?? p!.data.sector}</p>
-            <TestimonialVideo {...p!.data.testimonial!} href={googleUrl(search)} hrefLabel={`Búscalo en Google: «${search}»`} />
-          </div>
+          <TestimonialCard {...p!.data.testimonial!} label={`${p!.data.title} · ${p!.data.sector.split(' · ')[1] ?? p!.data.sector}`} href={googleUrl(search)} hrefLabel={`Búscalo en Google: «${search}»`} />
         ))}
       </div>
     </div>
@@ -252,12 +249,9 @@ const googleUrl = (q: string) => `https://www.google.com/search?q=${encodeURICom
     <section class="py-20 sm:py-28" aria-labelledby="more-title">
       <div class="container-x">
         <SectionHeading id="more-title" eyebrow="Más clientes" title="Ya habían pagado a otros. Esta vez sí funcionó." />
-        <div class="mt-14 space-y-20">
+        <div class="mt-14 space-y-8">
           {moreCases.map((p) => (
-            <div class="reveal">
-              <p class="mb-5 text-sm font-medium text-muted">{p.data.title} · {p.data.sector.split(' · ')[1] ?? p.data.sector}</p>
-              <TestimonialVideo {...p.data.testimonial!} />
-            </div>
+            <TestimonialCard {...p.data.testimonial!} label={`${p.data.title} · ${p.data.sector.split(' · ')[1] ?? p.data.sector}`} />
           ))}
         </div>
       </div>
@@ -359,8 +353,8 @@ const googleUrl = (q: string) => `https://www.google.com/search?q=${encodeURICom
     </div>
   </section>
 
-  <!-- Botón fijo en celular; deja libre la esquina derecha para la burbuja de WhatsApp -->
-  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/90 py-3 pl-3 pr-[5.5rem] backdrop-blur-xl sm:hidden">
+  <!-- Botón fijo en celular -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/90 p-3 backdrop-blur-xl sm:hidden">
     <Button href={booking} variant="inverse" size="lg" icon={false} class="w-full">{cta}</Button>
   </div>
 </Base>
