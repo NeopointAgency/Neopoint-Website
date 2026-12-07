@@ -18,10 +18,12 @@ interface Props {
   theme?: 'light' | 'dark';
   /** Tono del hero bajo el header transparente (dark = texto blanco al inicio) */
   headerTone?: 'light' | 'dark';
+  /** Landing de anuncios: sin menú ni footer del sitio (la página pone su propia barra) */
+  bare?: boolean;
 }
 
 const hasMetaPixel = Boolean(import.meta.env.PUBLIC_META_PIXEL);
-const { title, description, ogImage = '/og-neopoint.png', noindex = false, jsonLd = [], theme = 'light', headerTone = theme } = Astro.props;
+const { title, description, ogImage = '/og-neopoint.png', noindex = false, jsonLd = [], theme = 'light', headerTone = theme, bare = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
 
@@ -93,11 +95,11 @@ const schemas = [organization, website, ...jsonLd];
     >
       Saltar al contenido
     </a>
-    <Header tone={headerTone} />
-    <main id="contenido" class="flex-1 [&>*:first-child]:pt-16">
+    {!bare && <Header tone={headerTone} />}
+    <main id="contenido" class:list={['flex-1', !bare && '[&>*:first-child]:pt-16']}>
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
     {/* AttractLeads: burbuja «WhatsApp con filtro» y las ligas a /f/… (Agendar diagnóstico) abren en ventana sobre la página */}
     <script
       is:inline

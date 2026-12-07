@@ -1,0 +1,366 @@
+---
+/**
+ * Landing para anuncios (estilo King Kong) — nicho: negocios locales que ya tienen web
+ * y no les trae clientes (consciencia nivel 4: conocen el producto, no les funcionó).
+ * Oferta declarada arriba (web reconstruida para posicionar en su ciudad, en Google y en IA);
+ * el diagnóstico gratis es el puente para agendar.
+ * Sin menú, un solo objetivo. No se indexa para no competir con /diseno-web/.
+ */
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/ui/Logo.astro';
+import Button from '../../components/ui/Button.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ClientsMarquee from '../../components/sections/ClientsMarquee.astro';
+import TestimonialVideo from '../../components/ui/TestimonialVideo.astro';
+import Faq from '../../components/ui/Faq.astro';
+import { getProjects } from '../../lib/portfolio';
+import { testimonials } from '../../data/home';
+import { site } from '../../data/site';
+
+/** Funnel v2 con filtro de inversión (publicado en AttractLeads). */
+const booking = `${site.attractleadsOrigin}/f/neopoint-agenda-calificada`;
+const cta = 'Quiero mi diagnóstico gratis';
+
+/**
+ * Casos con posicionamiento verificable. `search` = lo que la gente escribe en Google;
+ * el botón abre esa búsqueda para que el visitante lo compruebe. CONFIRMAR las búsquedas exactas.
+ */
+const featured = [
+  { slug: 'bajiopack', search: 'empaque industrial en Celaya' },
+  { slug: 'sweet-spa', search: 'spa en Celaya' },
+];
+const projects = await getProjects();
+const cases = featured
+  .map((f) => ({ ...f, p: projects.find((p) => p.id === f.slug || p.id.startsWith(f.slug)) }))
+  .filter((c) => c.p?.data.testimonial);
+// Más prueba en video (sin repetir los destacados)
+const moreCases = projects.filter((p) => p.data.testimonial && !cases.some((c) => c.p!.id === p.id));
+// Reseñas largas sobre resultados o trato (fuera las de redes sociales)
+const quotes = testimonials.filter((t) => t.quote.length > 60 && !/redes sociales/i.test(t.quote)).slice(0, 6);
+
+const title = 'Tu web posicionada en tu ciudad | Neopoint';
+const description =
+  'Reconstruimos tu página web para que te encuentren en Google y en la IA cuando buscan lo que vendes en tu ciudad. Tu primera landing activa en menos de 15 días.';
+
+const proofStats = [
+  { value: '+5 años', label: 'haciendo webs que posicionan' },
+  { value: '+60', label: 'negocios impulsados' },
+  { value: '+20k', label: 'clientes potenciales generados' },
+];
+
+/* La oferta: lo que recibe si trabajamos juntos */
+const offer = [
+  { title: 'Tu primera landing activa en menos de 15 días', text: 'No esperas meses. En menos de 15 días hábiles ya tienes en línea la página que más te va a vender.' },
+  { title: 'Una oferta clara', text: 'Tu cliente entiende en 5 segundos qué vendes, para quién y por qué elegirte a ti y no a la competencia.' },
+  { title: 'Posicionamiento en tu ciudad', text: 'Cada página se arma alrededor de lo que la gente busca en tu zona: tu servicio + tu ciudad. Empieza a posicionarse desde los primeros días al aire.' },
+  { title: 'Lista para Google y para la IA', text: 'Estructura, textos y datos para que Google te muestre y ChatGPT, Gemini y otras IA te recomienden cuando alguien pregunta por lo que haces.' },
+];
+
+/* Por qué no basta con una página bonita */
+const mistakes = [
+  ['Es bonita, pero nadie la encuentra', 'Una plantilla o una web hecha con IA se ve bien. Pero si no está pensada para lo que busca tu cliente en tu ciudad, Google no te muestra.'],
+  ['No dice lo que tu cliente quiere leer', 'Habla de la empresa y lista servicios. Tu cliente entró con una duda y no encontró la respuesta.'],
+  ['No genera confianza', 'Sin pruebas, reseñas ni casos, el que sí te encontró se va con otro.'],
+  ['Nadie supo qué poner', 'El diseñador esperaba que tú le dieras los textos. Tú esperabas que él supiera. Y quedó una página sin estrategia.'],
+];
+
+/* El puente: el diagnóstico */
+const takeaways = [
+  { title: 'Por qué tu página actual no te trae clientes', text: 'La revisamos en vivo, como la ve tu cliente, y te señalamos qué está fallando.' },
+  { title: 'Qué buscan tus clientes en tu ciudad', text: 'Las búsquedas reales de tu servicio en tu zona y quién está apareciendo hoy en lugar de ti.' },
+  { title: 'Cómo te ve la IA', text: 'Qué responde ChatGPT cuando preguntan por lo que vendes, y qué falta para que te mencione.' },
+  { title: 'Plan e inversión', text: 'Qué haríamos con tu web, en qué orden y cuánto costaría. Te lo quedas, aunque no trabajes con nosotros.' },
+];
+
+const guarantees = [
+  { title: 'Tu primera landing en menos de 15 días', text: 'Si trabajamos juntos, en menos de 15 días hábiles ya está en línea y empezando a posicionarse.' },
+  { title: 'No entregamos hasta que lo apruebes', text: 'Ves la estrategia, el diseño y los textos completos antes de construir. Seguimos hasta que estés conforme.' },
+  { title: '90+ en las pruebas de Google', text: 'Tu sitio sale con 90 o más en velocidad, buscadores y uso. Por escrito.' },
+];
+
+const fit = {
+  yes: [
+    'Tienes un negocio local o regional que ya vende',
+    'Ya tienes página (o la tuviste) y no te trajo clientes',
+    'Quieres aparecer cuando buscan lo que vendes en tu ciudad',
+    'Valoras el criterio y la experiencia más que el precio más bajo',
+    'Tienes contemplado invertir desde $10,000 MXN',
+  ],
+  no: [
+    'Buscas lo más barato o una plantilla con tus datos',
+    'Quieres una página solo por tenerla',
+    'Esperas ser el número uno en Google en una semana',
+    'Todavía no arrancas tu negocio',
+  ],
+};
+
+const steps = [
+  { n: '1', title: 'Contesta 6 preguntas', text: 'Toma 2 minutos. Así llegamos a la llamada sabiendo de tu negocio y tu ciudad.' },
+  { n: '2', title: 'Elige tu horario', text: 'Si hay un lugar para ti, ves el calendario de inmediato y escoges el día que te acomode.' },
+  { n: '3', title: '30 minutos por videollamada', text: 'Revisamos tu web y tu posicionamiento juntos y sales con el plan. Si tiene sentido trabajar juntos, te lo decimos. Si no, también.' },
+];
+
+const faqs = [
+  { q: '¿En cuánto tiempo aparezco en Google?', a: 'Tu web empieza a posicionarse desde los primeros días que está al aire: Google la encuentra, la lee y empieza a mostrarla. Subir en búsquedas con más competencia toma semanas o meses, según tu ciudad y tu giro. En el diagnóstico te decimos qué esperar en tu caso, sin promesas infladas.' },
+  { q: '¿Por qué no hacerla yo con IA o con una plantilla?', a: 'Puedes, y se va a ver bien. Lo difícil no es el diseño: es saber qué poner, cómo ordenarlo y qué buscar para que tu cliente te encuentre y te elija. Eso es lo que hacemos nosotros, con más de 5 años haciéndolo.' },
+  { q: 'Ya pagué una página y no funcionó. ¿Por qué esta vez sería distinto?', a: 'Porque empezamos por la estrategia, no por el diseño: qué buscan tus clientes en tu ciudad, qué oferta les vas a hacer y qué pruebas necesitan ver. Bajíopack y Sweet Spa llegaron igual, y hoy los puedes encontrar en Google tú mismo.' },
+  { q: '¿El diagnóstico de verdad es gratis?', a: 'Sí. Es la forma de que veas cómo pensamos antes de invertir. Si al terminar quieres que lo hagamos nosotros, te mandamos una propuesta. Si no, te quedas con el plan.' },
+  { q: '¿Cuánto cuesta un proyecto?', a: 'Depende del alcance. Los proyectos arrancan desde $10,000 MXN. En la llamada te damos un estimado según lo que necesitas.' },
+  { q: 'No tengo página todavía. ¿Me sirve?', a: 'Sí, siempre que tu negocio ya venda. Revisamos cómo te buscan en tu ciudad y armamos tu primera página para posicionar desde el día uno.' },
+];
+
+const check = '<path d="m5 12 5 5L20 7" />';
+const cross = '<path d="M6 6l12 12M18 6 6 18" />';
+const googleUrl = (q: string) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+---
+
+<Base {title} {description} noindex bare headerTone="dark">
+  <!-- Barra mínima: logo y un solo botón -->
+  <header class="absolute inset-x-0 top-0 z-40">
+    <div class="container-x flex h-16 items-center justify-between text-white">
+      <Logo class="h-[21px] w-auto" />
+      <div class="hidden sm:block"><Button href={booking} variant="glass" size="sm" icon={false}>Agendar diagnóstico</Button></div>
+    </div>
+  </header>
+
+  <!-- Hero: la oferta declarada; el diagnóstico es el puente -->
+  <section class="ink-glow relative overflow-hidden pb-16 pt-28 text-white sm:pb-24 sm:pt-32" aria-labelledby="hero-title">
+    <div class="container-x">
+      <p class="mx-auto w-fit rounded-full bg-white/10 px-4 py-1.5 text-center text-sm font-medium text-white/80 ring-1 ring-white/10">
+        Para negocios locales que ya tienen página web y no les trae clientes
+      </p>
+      <div class="mt-10 grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2 text-sm font-medium text-lime"><span class="size-1.5 rounded-full bg-lime" aria-hidden="true"></span>Web + posicionamiento local en Google e IA</p>
+          <h1 id="hero-title" class="mt-4 text-[2.35rem] font-semibold leading-[1.06] sm:text-5xl lg:text-[3.6rem]">
+            Reconstruimos tu página para que te encuentren en Google y en la IA cuando buscan lo que vendes en tu ciudad
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
+            Tu primera landing activa en <span class="text-white">menos de 15 días</span>, con una oferta, un posicionamiento y una estrategia claros. ¿No sabes qué poner en tu web para que funcione? <span class="text-white">Nosotros sí.</span>
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button href={booking} variant="inverse" size="lg" icon={false}>{cta}</Button>
+            <span class="text-sm text-white/45">Empieza con un diagnóstico de 30 min, sin costo</span>
+          </div>
+          <p class="mt-6 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-sm text-white/70 ring-1 ring-white/10">
+            <span class="size-1.5 animate-pulse rounded-full bg-lime" aria-hidden="true"></span>Solo tomamos 5 proyectos web al mes
+          </p>
+          <dl class="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6">
+            {proofStats.map(({ value, label }) => (
+              <div>
+                <dd class="text-2xl font-semibold tracking-tight sm:text-3xl">{value}</dd>
+                <dt class="mt-1 text-xs leading-snug text-white/50 sm:text-sm">{label}</dt>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="lg:col-span-5">
+          <video
+            class="mx-auto aspect-[9/16] w-full max-w-[20rem] rounded-card border border-white/10 bg-ink object-cover shadow-[0_40px_100px_-30px_rgba(151,239,73,0.35)]"
+            src="/video/arreglo-web-seguridad.mp4"
+            poster="/video/arreglo-web-seguridad-poster.jpg"
+            controls
+            preload="metadata"
+            playsinline
+          >
+            Tu navegador no reproduce video. <a href="/video/arreglo-web-seguridad.mp4">Descarga el video</a>.
+          </video>
+          <p class="mx-auto mt-3 max-w-[20rem] text-center text-sm text-white/50">Una web real que perdía clientes, arreglada en 75 segundos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClientsMarquee />
+
+  <!-- Prueba verificable: Bajíopack y Sweet Spa -->
+  <section class="py-20 sm:py-28" aria-labelledby="proof-title">
+    <div class="container-x">
+      <SectionHeading id="proof-title" eyebrow="No nos creas a nosotros. Búscalos." title="Ya tenían página. No les traía clientes. Hoy los encuentras en Google." description="Abre la búsqueda y compruébalo tú mismo." />
+      <div class="mt-14 space-y-20">
+        {cases.map(({ p, search }) => (
+          <div class="reveal">
+            <p class="mb-5 text-sm font-medium text-muted">{p!.data.title} · {p!.data.sector.split(' · ')[1] ?? p!.data.sector}</p>
+            <TestimonialVideo {...p!.data.testimonial!} href={googleUrl(search)} hrefLabel={`Búscalo en Google: «${search}»`} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- El problema: por qué no basta una página bonita -->
+  <section class="ink-glow py-20 text-white sm:py-28" aria-labelledby="problem-title">
+    <div class="container-x grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeading id="problem-title" eyebrow="Por qué tu página no funcionó" title="Hacer una página bonita es fácil. Hacer que te traiga clientes, no." description="Hoy cualquiera arma una web en una tarde, hasta con IA. Lo que no viene en la plantilla es saber qué poner para que te encuentren y te elijan." tone="dark" />
+      </div>
+      <ul class="grid gap-3 lg:col-span-7" role="list">
+        {mistakes.map(([t, d], i) => (
+          <li class="reveal card-ink flex gap-4 p-5 sm:p-6">
+            <span class="whitespace-nowrap text-sm font-semibold text-lime">Error 0{i + 1}</span>
+            <span>
+              <span class="block font-semibold">{t}</span>
+              <span class="mt-1 block text-sm leading-relaxed text-white/60">{d}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- La oferta -->
+  <section class="py-20 sm:py-28" aria-labelledby="offer-title">
+    <div class="container-x">
+      <SectionHeading id="offer-title" eyebrow="Lo que hacemos" title="Tú no tienes que saber qué poner. Esa es nuestra parte." description="Más de 5 años haciendo páginas que posicionan y venden. Ponemos el criterio, la estrategia y la experiencia; tú pones tu negocio." />
+      <ol class="mt-12 grid gap-4 sm:grid-cols-2" role="list">
+        {offer.map(({ title, text }, i) => (
+          <li class="reveal card flex gap-5 p-6 sm:p-7">
+            <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-lime text-sm font-semibold text-ink">0{i + 1}</span>
+            <span>
+              <h3 class="text-lg font-semibold text-text">{title}</h3>
+              <p class="mt-1.5 leading-relaxed text-muted">{text}</p>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10"><Button href={booking} size="lg" icon={false}>{cta}</Button></div>
+    </div>
+  </section>
+
+  <!-- El puente: el diagnóstico -->
+  <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="take-title">
+    <div class="container-x">
+      <SectionHeading id="take-title" eyebrow="Empezamos con un diagnóstico gratis" title="En 30 minutos sabes qué necesita tu web para que te encuentren" description="Es la misma revisión con la que arrancamos cada proyecto. Te la quedas, aunque no trabajes con nosotros." />
+      <ol class="mt-12 grid gap-4 sm:grid-cols-2" role="list">
+        {takeaways.map(({ title, text }) => (
+          <li class="reveal card flex gap-4 p-6 sm:p-7">
+            <span class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-lime text-ink" aria-hidden="true"><svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" set:html={check} /></span>
+            <span>
+              <h3 class="text-lg font-semibold text-text">{title}</h3>
+              <p class="mt-1.5 leading-relaxed text-muted">{text}</p>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="reveal mt-8 max-w-2xl leading-relaxed text-muted">Solo tomamos <span class="font-medium text-text">5 proyectos web al mes</span> para cumplir cada fecha. Por eso hacemos unas preguntas antes de agendar y solo abrimos diagnósticos a negocios a los que de verdad podemos ayudar.</p>
+      <div class="mt-8"><Button href={booking} size="lg" icon={false}>{cta}</Button></div>
+    </div>
+  </section>
+
+  <!-- Más prueba en video -->
+  {moreCases.length > 0 && (
+    <section class="py-20 sm:py-28" aria-labelledby="more-title">
+      <div class="container-x">
+        <SectionHeading id="more-title" eyebrow="Más clientes" title="Ya habían pagado a otros. Esta vez sí funcionó." />
+        <div class="mt-14 space-y-20">
+          {moreCases.map((p) => (
+            <div class="reveal">
+              <p class="mb-5 text-sm font-medium text-muted">{p.data.title} · {p.data.sector.split(' · ')[1] ?? p.data.sector}</p>
+              <TestimonialVideo {...p.data.testimonial!} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Testimonios escritos -->
+  <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="reviews-title">
+    <div class="container-x">
+      <SectionHeading id="reviews-title" eyebrow="Reseñas de clientes" title="Lo que dicen quienes ya trabajan con nosotros" />
+      <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3" role="list">
+        {quotes.map(({ quote, author }) => (
+          <li class="reveal card flex flex-col p-6">
+            <p class="text-sm tracking-[0.2em] text-lime-deep" aria-label="5 estrellas">★★★★★</p>
+            <blockquote class="mt-3 flex-1 leading-relaxed text-text">“{quote}”</blockquote>
+            <p class="mt-4 text-sm font-medium text-muted">{author}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Garantías -->
+  <section class="py-20 sm:py-28" aria-labelledby="guarantees-title">
+    <div class="container-x">
+      <SectionHeading id="guarantees-title" eyebrow="Si decides trabajar con nosotros" title="Garantías por escrito, para que esta vez no te equivoques" />
+      <ul class="mt-12 grid gap-4 lg:grid-cols-3" role="list">
+        {guarantees.map(({ title, text }) => (
+          <li class="reveal card p-6 sm:p-7">
+            <span class="inline-flex size-9 items-center justify-center rounded-xl bg-lime text-ink" aria-hidden="true">
+              <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-text">{title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Para quién es -->
+  <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="fit-title">
+    <div class="container-x">
+      <SectionHeading id="fit-title" eyebrow="Antes de agendar" title="Esto no es para todos" description="Preferimos decírtelo ahora y no hacerte perder 30 minutos." />
+      <div class="mt-12 grid gap-4 lg:grid-cols-2">
+        {[
+          { h: 'Es para ti si…', items: fit.yes, icon: check, chip: 'bg-lime text-ink', box: 'card' },
+          { h: 'No es para ti si…', items: fit.no, icon: cross, chip: 'bg-ink text-white', box: 'card-surface' },
+        ].map(({ h, items, icon, chip, box }) => (
+          <div class:list={['reveal p-6 sm:p-8', box]}>
+            <h3 class="text-lg font-semibold text-text">{h}</h3>
+            <ul class="mt-5 space-y-3" role="list">
+              {items.map((t) => (
+                <li class="flex gap-3 text-muted">
+                  <span class:list={['mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full', chip]} aria-hidden="true"><svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" set:html={icon} /></span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="py-20 sm:py-28" aria-labelledby="steps-title">
+    <div class="container-x">
+      <SectionHeading id="steps-title" eyebrow="Cómo funciona" title="Tres pasos y tienes tu plan" />
+      <ol class="mt-12 grid gap-4 lg:grid-cols-3" role="list">
+        {steps.map(({ n, title, text }) => (
+          <li class="reveal card p-6 sm:p-7">
+            <span class="inline-flex size-9 items-center justify-center rounded-full border border-line-strong text-sm font-semibold text-text">{n}</span>
+            <h3 class="mt-5 text-lg font-semibold text-text">{title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10"><Button href={booking} size="lg" icon={false}>{cta}</Button></div>
+    </div>
+  </section>
+
+  <Faq items={faqs} title="Lo que seguro te estás preguntando" />
+
+  <!-- Cierre con P. D. -->
+  <section class="ink-glow py-24 pb-32 text-white sm:py-32" aria-labelledby="close-title">
+    <div class="container-x max-w-3xl">
+      <p class="text-sm font-medium text-white/50">Último paso</p>
+      <h2 id="close-title" class="mt-3 text-4xl font-semibold leading-[1.08] sm:text-5xl">Ahora mismo alguien en tu ciudad está buscando lo que vendes. ¿Te encuentra a ti o a tu competencia?</h2>
+      <p class="mt-6 text-lg leading-relaxed text-white/65">Contesta 6 preguntas, elige tu horario y en 30 minutos sabes qué necesita tu web para posicionarse. Sin costo y sin compromiso.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Button href={booking} variant="inverse" size="lg" icon={false}>{cta}</Button>
+        <span class="text-sm text-white/45">Solo 5 proyectos web al mes</span>
+      </div>
+      <p class="mt-14 border-t border-white/10 pt-8 leading-relaxed text-white/60">
+        <span class="font-semibold text-white">P. D.</span> Ya invertiste en una página una vez. La diferencia no está en el diseño, está en saber qué poner. Lo peor que puede pasar es que salgas de la llamada con un plan gratis. Lo mejor, que esta vez tu web sí te traiga clientes.
+      </p>
+      <p class="mt-10 text-xs text-white/35">© {new Date().getFullYear()} {site.legalName} · <a href="/politica-privacidad/" class="underline-offset-2 hover:underline">Aviso de privacidad</a></p>
+    </div>
+  </section>
+
+  <!-- Botón fijo en celular; deja libre la esquina derecha para la burbuja de WhatsApp -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/90 py-3 pl-3 pr-[5.5rem] backdrop-blur-xl sm:hidden">
+    <Button href={booking} variant="inverse" size="lg" icon={false} class="w-full">{cta}</Button>
+  </div>
+</Base>

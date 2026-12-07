@@ -32,6 +32,8 @@ export default defineConfig({
   ],
   integrations: [
     sitemap({
+      // Landings de anuncios (noindex) fuera del sitemap
+      filter: (page) => !page.includes('/sesion-estrategia-web/'),
       changefreq: 'weekly',
       priority: 0.7,
       i18n: { defaultLocale: 'es', locales: { es: 'es-MX' } },
