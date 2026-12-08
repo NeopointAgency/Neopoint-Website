@@ -13,6 +13,8 @@ const portfolio = defineCollection({
       /** mockup = foto de laptop (proyectos anteriores); desktop = captura real con marco de navegador; mobile = captura de celular con marco de teléfono */
       preview: z.enum(['mockup', 'desktop', 'mobile']).default('mockup'),
       url: z.string().url().optional(),
+      /** Frase corta para el hero del proyecto. Si falta, se usa la primera oración de la descripción. */
+      tagline: z.string().optional(),
       cover: image().optional(),
       gallery: z.array(image()).default([]),
       results: z
