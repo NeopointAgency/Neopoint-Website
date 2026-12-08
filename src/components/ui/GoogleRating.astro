@@ -1,0 +1,34 @@
+---
+/** Recuadro con la calificación del perfil de Google (datos en site.googleReviews). */
+import GoogleG from './GoogleG.astro';
+import { site } from '../../data/site';
+
+const { rating, count, url } = site.googleReviews;
+const ratingLabel = rating.toFixed(1);
+---
+
+<div class="reveal flex w-full flex-wrap items-center gap-x-5 gap-y-4 rounded-card border border-line bg-paper p-4 shadow-lift sm:w-auto sm:shrink-0 sm:p-5">
+  <div class="flex items-center gap-4">
+    <span class="grid size-14 shrink-0 place-items-center rounded-2xl border border-line bg-paper-soft">
+      <GoogleG class="size-8" />
+    </span>
+    <div>
+      <p class="text-sm font-semibold text-text">Calificación en Google</p>
+      <div class="mt-0.5 flex items-center gap-2">
+        <span class="text-3xl font-semibold leading-none tracking-tight text-text">{ratingLabel}</span>
+        <span class="flex gap-0.5 text-[#fbbc04]" role="img" aria-label={`${ratingLabel} de 5 estrellas`}>
+          {Array.from({ length: 5 }).map(() => (
+            <svg class="size-[1.15rem]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5Z" /></svg>
+          ))}
+        </span>
+      </div>
+      <p class="mt-1 text-xs text-muted">Basado en {count} reseñas</p>
+    </div>
+  </div>
+  {url && (
+    <a href={url} target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-text transition hover:border-text">
+      Ver en Google
+      <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+    </a>
+  )}
+</div>

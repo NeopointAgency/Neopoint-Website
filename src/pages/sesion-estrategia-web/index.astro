@@ -13,6 +13,8 @@ import SectionHeading from '../../components/ui/SectionHeading.astro';
 import ClientsMarquee from '../../components/sections/ClientsMarquee.astro';
 import TestimonialCard from '../../components/ui/TestimonialCard.astro';
 import Faq from '../../components/ui/Faq.astro';
+import GoogleReviewCard from '../../components/ui/GoogleReviewCard.astro';
+import GoogleRating from '../../components/ui/GoogleRating.astro';
 import { getProjects } from '../../lib/portfolio';
 import { testimonials } from '../../data/home';
 import { site } from '../../data/site';
@@ -261,13 +263,14 @@ const googleUrl = (q: string) => `https://www.google.com/search?q=${encodeURICom
   <!-- Testimonios escritos -->
   <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="reviews-title">
     <div class="container-x">
-      <SectionHeading id="reviews-title" eyebrow="Reseñas de clientes" title="Lo que dicen quienes ya trabajan con nosotros" />
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHeading id="reviews-title" eyebrow="Reseñas de clientes" title="Lo que dicen quienes ya trabajan con nosotros" description="Reseñas reales que nuestros clientes dejaron en nuestro perfil de Google." />
+        <GoogleRating />
+      </div>
       <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3" role="list">
         {quotes.map(({ quote, author }) => (
-          <li class="reveal card flex flex-col p-6">
-            <p class="text-sm tracking-[0.2em] text-lime-deep" aria-label="5 estrellas">★★★★★</p>
-            <blockquote class="mt-3 flex-1 leading-relaxed text-text">“{quote}”</blockquote>
-            <p class="mt-4 text-sm font-medium text-muted">{author}</p>
+          <li class="reveal flex">
+            <GoogleReviewCard {quote} {author} class="w-full" />
           </li>
         ))}
       </ul>
