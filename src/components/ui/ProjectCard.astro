@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import { projectHref, type Project } from '../../lib/portfolio';
 import DevicePreview from './DevicePreview.astro';
 
-/** `badge` marca los proyectos que tienen testimonio en video. */
+/** `badge` marca los proyectos que tienen testimonio en video. Los casos sin captura se compactan solos en tarjetas angostas (solo logo y titular). */
 interface Props { project: Project; eager?: boolean; badge?: boolean; sizes?: string; class?: string }
 const { project, eager = false, badge = false, sizes = '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw', class: className = '' } = Astro.props;
 const { title, sector, cover, logo, color, headline, results, preview, testimonial, tagline } = project.data;
@@ -18,10 +18,10 @@ const href = projectHref(project);
       <DevicePreview src={cover} alt={`Vista del proyecto ${title}`} {preview} {eager} {sizes} />
     ) : (
       <div class:list={['case-card @container relative isolate overflow-hidden text-white', color && 'case-card--brand']} style={color ? `--c:${color}` : undefined}>
-        <div class="flex min-h-[19rem] flex-col justify-between gap-8 p-6 sm:aspect-[4/3] sm:min-h-0 @[28rem]:p-8">
+        <div class="flex min-h-[19rem] flex-col justify-between gap-8 p-6 sm:aspect-[4/3] sm:min-h-0 sm:@max-[28rem]:gap-3 sm:@max-[28rem]:p-5 @[28rem]:p-8">
           <div class="flex items-center justify-between gap-4">
             {logo ? (
-              <span class="inline-flex h-12 items-center rounded-xl bg-white px-3.5 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)]">
+              <span class="inline-flex h-12 items-center rounded-xl bg-white px-3.5 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)] sm:@max-[28rem]:h-10 sm:@max-[28rem]:px-3">
                 <Image src={logo} alt={`Logo de ${title}`} height={64} format="webp" quality={90} loading="lazy" decoding="async" class="h-7 w-auto" />
               </span>
             ) : (
@@ -32,8 +32,8 @@ const href = projectHref(project);
             </span>
           </div>
           <div>
-            <p class="max-w-[16ch] text-balance text-[2.5rem] font-semibold leading-[1.02] tracking-tight @[28rem]:text-[3.4rem]">{headline ?? tagline ?? title}</p>
-            <dl class:list={['mt-6 grid gap-x-4 gap-y-4 border-t border-white/20 pt-5', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 @[28rem]:grid-cols-4']}>
+            <p class="max-w-[16ch] text-balance text-[2.5rem] font-semibold leading-[1.02] tracking-tight sm:@max-[28rem]:text-[1.75rem] sm:@max-[28rem]:leading-[1.08] @[28rem]:text-[3.4rem]">{headline ?? tagline ?? title}</p>
+            <dl class:list={['mt-6 grid gap-x-4 gap-y-4 border-t border-white/20 pt-5 sm:@max-[28rem]:hidden', stats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 @[28rem]:grid-cols-4']}>
               {stats.map((r) => (
                 <div class="flex flex-col-reverse justify-end">
                   <dt class="mt-0.5 text-xs leading-snug text-white/75">{r.label}</dt>

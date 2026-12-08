@@ -1,122 +1,198 @@
 ---
 /**
- * Portafolio en el home: un caso destacado en grande (el primero con resultados medibles),
- * dos proyectos medianos y tres chicos. Los que tienen testimonio en video llevan etiqueta.
+ * Portafolio a pantalla casi completa: cada proyecto es un panel grande y, en escritorio,
+ * los paneles se apilan uno sobre otro al hacer scroll (position: sticky, sin JS).
+ * Con `mix` (por defecto) se intercalan casos de generación de leads —paneles con el color
+ * de la marca y el resultado en grande— entre los sitios web. Sin `mix`, solo sitios.
  */
 import { Image } from 'astro:assets';
-import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
-import ProjectCard from '../ui/ProjectCard.astro';
 import { getFeaturedProjects, getProjects, projectHref, type Project } from '../../lib/portfolio';
 
-interface Props { projects?: Project[]; title?: string; description?: string; eyebrow?: string }
+interface Props { projects?: Project[]; mix?: boolean; title?: string; description?: string; eyebrow?: string }
 const {
   projects = await getFeaturedProjects(6),
+  mix = true,
   eyebrow = 'Portafolio',
   title = 'Nuestro trabajo habla por nosotros',
   description = 'Sitios, tiendas y funnels de negocios reales.',
 } = Astro.props;
 
-const total = (await getProjects()).length;
+const all = await getProjects();
+const total = all.length;
 
-// Caso destacado: el primer proyecto con resultados y captura real; si no hay, el primero de la lista
-const feature = projects.find((p) => p.data.results.length > 0 && p.data.cover && p.data.preview === 'desktop') ?? projects[0];
-const rest = projects.filter((p) => p !== feature);
-const f = feature.data;
-const lead = f.tagline ?? feature.body?.trim().match(/^[^.!?]+[.!?]/)?.[0];
-const stats = f.results.slice(0, 2);
-const domain = f.url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+// Primero el sitio con resultados medibles; luego el resto en su orden
+const first = projects.find((p) => p.data.results.length > 0 && p.data.cover) ?? projects[0];
+const sites = [first, ...projects.filter((p) => p !== first)];
+// Casos de generación de leads con titular, para intercalar con los sitios
+const leads = mix ? all.filter((p) => p.data.category === 'funnel' && p.data.headline).slice(0, 2) : [];
+const panels = (leads.length === 2
+  ? [sites[0], leads[0], sites[1], leads[1], sites[2]]
+  : [...sites.slice(0, 1), ...leads, ...sites.slice(1)]
+).filter(Boolean).slice(0, 5);
+
+const firstSentence = (p: Project) => p.data.tagline ?? p.body?.trim().match(/^[^.!?]+[.!?]/)?.[0];
+const domainOf = (url?: string) => url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section class="border-t border-line py-20 sm:py-28" aria-labelledby="portfolio-title">
-  <div class="container-x">
-    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-      <SectionHeading id="portfolio-title" {eyebrow} {title} {description} />
-      <Button href="/portafolio/" variant="secondary" class="shrink-0 self-start">Ver los {total} proyectos</Button>
+  <div class="mx-auto w-full max-w-[96rem] px-3 sm:px-5">
+    <div class="reveal flex flex-col gap-6 px-2 sm:px-4 lg:flex-row lg:items-end lg:justify-between lg:px-10">
+      <div class="max-w-3xl">
+        <p class="mb-3 text-sm font-medium text-muted">{eyebrow}</p>
+        <h2 id="portfolio-title" class="text-4xl font-semibold leading-[1.05] tracking-tight text-text sm:text-5xl lg:text-6xl">{title}</h2>
+        <p class="mt-4 text-lg leading-relaxed text-muted sm:text-xl">{description}</p>
+      </div>
+      <Button href="/portafolio/" variant="secondary" class="shrink-0 self-start lg:self-auto">Ver los {total} proyectos</Button>
     </div>
 
-    <!-- Caso destacado -->
-    <a href={projectHref(feature)} class="pf-feature group reveal mt-12 grid text-white lg:grid-cols-12">
-      <div class="flex flex-col p-7 sm:p-10 lg:col-span-5 lg:py-12 lg:pl-12 lg:pr-4">
-        <p class="flex flex-wrap items-center gap-2 text-sm">
-          <span class="inline-flex items-center gap-2 rounded-lg bg-white/[0.07] px-2.5 py-1 font-medium text-white/85 ring-1 ring-white/10">
-            <span class="size-1.5 rounded-full bg-lime" aria-hidden="true"></span>Caso destacado
-          </span>
-          <span class="text-white/50">{f.sector}</span>
-        </p>
-        <h3 class="mt-6 text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-[2.75rem]">{f.title}</h3>
-        {lead && <p class="mt-4 max-w-md text-lg leading-relaxed text-white/60">{lead}</p>}
+    <ol class="pf-stack mt-10 grid gap-5 sm:mt-14 lg:gap-8" role="list">
+      {panels.map((p, i) => {
+        const d = p.data;
+        const isLead = d.category === 'funnel' && !d.cover;
+        const lead = firstSentence(p);
+        const domain = domainOf(d.url);
+        const stats = isLead ? d.results.slice(1, 4) : d.results.slice(0, 2);
+        return (
+          <li style={`--i:${i}`}>
+            <a
+              href={projectHref(p)}
+              class:list={['pf-panel group relative grid overflow-hidden text-white lg:grid-cols-12', isLead && d.color && 'pf-panel--brand']}
+              style={isLead && d.color ? `--c:${d.color}` : undefined}
+            >
+              <span class="absolute right-6 top-6 z-10 text-sm font-medium tabular-nums text-white/45 lg:right-10 lg:top-8" aria-hidden="true">{pad(i + 1)} / {pad(panels.length)}</span>
 
-        {stats.length > 0 && (
-          <dl class="mt-8 grid grid-cols-2 border-y border-white/10">
-            {stats.map((r, i) => (
-              <div class:list={['flex flex-col-reverse justify-end py-5', i > 0 && 'border-l border-white/10 pl-5']}>
-                <dt class="mt-1.5 text-sm leading-snug text-white/55">{r.label}</dt>
-                <dd class="text-3xl font-semibold tracking-tight text-lime sm:text-4xl">{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+              {isLead ? (
+                <>
+                  <div class="flex flex-col p-7 pt-9 sm:p-10 lg:col-span-7 lg:p-14 xl:p-16">
+                    {d.logo ? (
+                      <span class="inline-flex h-12 w-fit items-center rounded-xl bg-white px-3.5 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)] lg:h-14 lg:px-4">
+                        <Image src={d.logo} alt={`Logo de ${d.title}`} height={72} format="webp" quality={90} loading="lazy" decoding="async" class="h-7 w-auto lg:h-8" />
+                      </span>
+                    ) : (
+                      <span class="text-xl font-semibold tracking-tight">{d.title}</span>
+                    )}
+                    <p class="mt-6 text-sm font-medium text-white/75 lg:mt-8">{d.sector}</p>
+                    <h3 class="mt-3 max-w-[13ch] text-balance text-[2.75rem] font-semibold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.25rem]">{d.headline}</h3>
+                    {lead && <p class="mt-5 max-w-lg text-lg leading-relaxed text-white/80 lg:text-xl">{lead}</p>}
+                    <span class="mt-auto block pt-8">
+                      <span class="btn-inverse inline-flex h-12 items-center gap-2 rounded-btn px-6 text-base font-medium transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-y-px">
+                        Ver el caso
+                        <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="flex items-end p-7 pt-0 sm:p-10 sm:pt-0 lg:col-span-5 lg:p-14 lg:pl-0 xl:p-16 xl:pl-0">
+                    <dl class="w-full divide-y divide-white/15 rounded-card bg-black/15 ring-1 ring-inset ring-white/15">
+                      {stats.map((r) => (
+                        <div class="flex flex-row-reverse items-baseline justify-between gap-6 px-6 py-5 lg:px-8 lg:py-7">
+                          <dt class="max-w-[13ch] text-right text-sm leading-snug text-white/75 lg:text-base">{r.label}</dt>
+                          <dd class="text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">{r.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div class="flex flex-col p-7 pt-9 sm:p-10 lg:col-span-5 lg:p-14 lg:pr-6 xl:p-16 xl:pr-8">
+                    <p class="flex flex-wrap items-center gap-2 text-sm">
+                      {i === 0 && (
+                        <span class="inline-flex items-center gap-2 rounded-lg bg-white/[0.07] px-2.5 py-1 font-medium text-white/85 ring-1 ring-white/10">
+                          <span class="size-1.5 rounded-full bg-lime" aria-hidden="true"></span>Caso destacado
+                        </span>
+                      )}
+                      <span class="text-white/55">{d.sector}</span>
+                    </p>
+                    <h3 class="mt-5 text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">{d.title}</h3>
+                    {lead && <p class="mt-4 max-w-md text-lg leading-relaxed text-white/60 lg:text-xl">{lead}</p>}
 
-        <span class="mt-auto block pt-8"><span class="btn-inverse inline-flex h-11 w-fit items-center gap-2 rounded-btn px-5 text-[0.95rem] font-medium transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-y-px">
-          Ver el caso
-          <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-        </span></span>
-      </div>
+                    {stats.length > 0 ? (
+                      <dl class="mt-8 grid grid-cols-2 border-y border-white/10">
+                        {stats.map((r, n) => (
+                          <div class:list={['flex flex-col-reverse justify-end py-5', n > 0 && 'border-l border-white/10 pl-5']}>
+                            <dt class="mt-1.5 text-sm leading-snug text-white/55">{r.label}</dt>
+                            <dd class="text-3xl font-semibold tracking-tight text-lime sm:text-4xl lg:text-5xl">{r.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : d.testimonial && (
+                      <figure class="mt-8 border-l-2 border-white/20 pl-5">
+                        <blockquote class="text-lg font-medium leading-snug text-white/90 lg:text-xl">“{d.testimonial.quote}”</blockquote>
+                        <figcaption class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-white/55">
+                          {d.testimonial.author}
+                          <span class="inline-flex items-center gap-1.5 rounded-lg bg-white/[0.07] px-2 py-0.5 text-xs font-medium text-white/80 ring-1 ring-white/10">
+                            <svg class="size-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></svg>
+                            Testimonio en video
+                          </span>
+                        </figcaption>
+                      </figure>
+                    )}
 
-      <!-- El sitio asoma desde la esquina inferior derecha -->
-      <div class="relative min-h-64 pl-7 sm:min-h-80 sm:pl-10 lg:col-span-7 lg:min-h-[30rem] lg:pl-6 lg:pt-12">
-        <div class="pf-shot absolute inset-y-0 right-0 left-7 top-0 overflow-hidden rounded-tl-2xl border-l border-t border-white/12 bg-[#151515] sm:left-10 lg:left-6 lg:top-12">
-          <div class="flex items-center gap-3 border-b border-white/[0.07] px-4 py-2.5" aria-hidden="true">
-            <span class="flex gap-1.5"><i class="size-2 rounded-full bg-white/20"></i><i class="size-2 rounded-full bg-white/20"></i><i class="size-2 rounded-full bg-white/20"></i></span>
-            {domain && <span class="rounded-md bg-white/[0.06] px-3 py-0.5 text-xs text-white/50">{domain}</span>}
-          </div>
-          {f.cover && (
-            <Image src={f.cover} alt={`Sitio web de ${f.title}`} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 640px, 100vw" format="webp" quality={85} loading="lazy" decoding="async" class="size-full object-cover object-left-top" />
-          )}
-        </div>
-      </div>
-      <span class="pf-sheen" aria-hidden="true"></span>
-    </a>
+                    <span class="mt-auto block pt-8">
+                      <span class="btn-inverse inline-flex h-12 items-center gap-2 rounded-btn px-6 text-base font-medium transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-y-px">
+                        Ver el caso
+                        <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                      </span>
+                    </span>
+                  </div>
 
-    <!-- Dos medianos y tres chicos -->
-    <ul class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6" role="list">
-      {rest.map((p, i) => (
-        <li class:list={['reveal', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2', rest.length % 2 === 1 && i === rest.length - 1 && 'sm:max-lg:col-span-2']}>
-          <ProjectCard project={p} badge sizes={i < 2 ? '(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw' : undefined} />
-        </li>
-      ))}
-    </ul>
+                  <!-- El sitio asoma desde la esquina inferior derecha -->
+                  <div class="relative min-h-64 sm:min-h-96 lg:col-span-7 lg:min-h-0">
+                    <div class="pf-shot absolute inset-y-0 left-7 right-0 overflow-hidden rounded-tl-2xl border-l border-t border-white/12 bg-[#151515] sm:left-10 lg:left-4 lg:top-16">
+                      {d.preview !== 'mockup' && (
+                        <div class="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3" aria-hidden="true">
+                          <span class="flex gap-1.5"><i class="size-2.5 rounded-full bg-white/20"></i><i class="size-2.5 rounded-full bg-white/20"></i><i class="size-2.5 rounded-full bg-white/20"></i></span>
+                          {domain && <span class="rounded-md bg-white/[0.06] px-3 py-0.5 text-xs text-white/50">{domain}</span>}
+                        </div>
+                      )}
+                      {d.cover && (
+                        <Image src={d.cover} alt={`Sitio web de ${d.title}`} widths={[640, 960, 1280, 1600]} sizes="(min-width: 1024px) 56vw, 100vw" format="webp" quality={85} loading="lazy" decoding="async" class="size-full object-cover object-left-top" />
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+              <span class="pf-sheen" aria-hidden="true"></span>
+            </a>
+          </li>
+        );
+      })}
+    </ol>
+
+    <div class="mt-10 flex justify-center sm:mt-14">
+      <Button href="/portafolio/" size="lg">Ver los {total} proyectos</Button>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Mismo acabado que las tarjetas ilustradas (.gcard): degradado oscuro, borde interior y barrido de luz */
-  .pf-feature {
-    position: relative;
-    overflow: hidden;
+  /* Panel: mismo acabado que las tarjetas ilustradas (.gcard) */
+  .pf-panel {
     isolation: isolate;
-    border-radius: var(--radius-card);
+    border-radius: 1.75rem;
     background: radial-gradient(130% 100% at 8% 0%, #404040 0%, #232323 38%, #0d0d0d 100%);
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / 0.07),
       inset 0 1px 0 rgb(255 255 255 / 0.12),
-      0 24px 48px -32px rgb(0 0 0 / 0.6);
-    transition: transform 0.7s var(--ease-out-expo), box-shadow 0.7s var(--ease-out-expo);
+      0 -18px 50px -28px rgb(0 0 0 / 0.55);
   }
-  .pf-feature:hover {
-    transform: translateY(-4px);
+  .pf-panel--brand {
+    background:
+      radial-gradient(70% 80% at 100% 0%, color-mix(in oklab, var(--c), white 24%) 0%, transparent 60%),
+      linear-gradient(160deg, var(--c) 0%, color-mix(in oklab, var(--c), black 24%) 55%, color-mix(in oklab, var(--c), black 50%) 100%);
     box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.1),
-      inset 0 1px 0 rgb(255 255 255 / 0.16),
-      0 36px 60px -30px rgb(0 0 0 / 0.7);
+      inset 0 0 0 1px rgb(255 255 255 / 0.14),
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      0 -18px 50px -28px rgb(0 0 0 / 0.55);
   }
   .pf-shot {
     box-shadow: -30px -20px 80px -30px rgb(0 0 0 / 0.8);
     transition: transform 0.9s var(--ease-out-expo);
     transform-origin: 100% 100%;
   }
-  .pf-feature:hover .pf-shot { transform: translate(-6px, -6px) scale(1.015); }
+  .pf-panel:hover .pf-shot { transform: translate(-6px, -6px) scale(1.012); }
   .pf-sheen {
     position: absolute;
     inset: -20%;
@@ -126,8 +202,20 @@ const domain = f.url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
     transform: translateX(-30%);
     transition: transform 1.2s var(--ease-out-expo);
   }
-  .pf-feature:hover .pf-sheen { transform: translateX(30%); }
+  .pf-panel:hover .pf-sheen { transform: translateX(30%); }
+
+  /* Escritorio: paneles a casi toda la pantalla que se apilan al hacer scroll */
+  @media (min-width: 1024px) {
+    .pf-panel { border-radius: 2.25rem; min-height: 34rem; }
+  }
+  @media (min-width: 1024px) and (min-height: 680px) {
+    .pf-stack > li {
+      position: sticky;
+      top: calc(5.25rem + var(--i) * 0.7rem);
+    }
+    .pf-panel { height: min(82svh, 48rem); min-height: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .pf-feature, .pf-shot, .pf-sheen { transition: none; }
+    .pf-shot, .pf-sheen { transition: none; }
   }
 </style>
