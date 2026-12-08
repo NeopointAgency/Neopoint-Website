@@ -18,6 +18,10 @@ const portfolio = defineCollection({
       cover: image().optional(),
       /** Logo del cliente (sobre fondo transparente). Se muestra en una ficha blanca en los casos sin captura. */
       logo: image().optional(),
+      /** Color de marca del cliente (#rrggbb): fondo de la tarjeta en los casos sin captura. */
+      color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
+      /** Titular grande de la tarjeta: el resultado en pocas palabras. Debe corresponder al primer resultado de la lista. */
+      headline: z.string().optional(),
       gallery: z.array(image()).default([]),
       results: z
         .array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() }))

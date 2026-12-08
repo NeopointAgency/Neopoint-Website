@@ -4,6 +4,9 @@ category: funnel
 sector: "Generación de leads · Software B2B"
 order: 0.9
 featured: false
+logo: "../../assets/portfolio/neored/logo.png"
+color: "#036bb0"
+headline: "235 prospectos de empresa"
 tagline: "235 prospectos de empresa a $137 MXN cada uno."
 results:
   - { value: "235", label: "Prospectos de empresa" }

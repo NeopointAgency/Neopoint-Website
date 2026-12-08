@@ -4,9 +4,11 @@ category: funnel
 sector: "Funnel · Inmobiliario (preventa)"
 order: 22
 featured: false
+color: "#a4532b"
+headline: "+600 prospectos en un año"
 results:
-  - { value: "+1 año", label: "Colaborando" }
   - { value: "+600", label: "Prospectos generados" }
+  - { value: "+1 año", label: "Colaborando" }
   - { value: "$48", label: "Costo por resultado" }
   - { value: "4%", label: "CTR en promedio", note: "CTR (Click Through Rate): porcentaje de personas que hicieron clic sobre un anuncio en relación con el número de veces que fue mostrado." }
 ---

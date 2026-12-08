@@ -47,16 +47,30 @@ const { projects, eagerCount = 1, sizes = '(min-width: 1024px) 56vw, 100vw', cla
                 class="h-full w-full object-cover object-top"
               />
             ) : (
-              <div class="flex h-full w-full flex-col justify-between bg-[radial-gradient(60%_80%_at_50%_0%,rgba(151,239,73,0.22),transparent_70%),#0d0d0d] p-6 text-white sm:p-10">
-                <p class="text-sm font-medium text-white/50">{p.data.sector}</p>
-                <dl class="grid grid-cols-2 gap-5 sm:gap-8">
-                  {p.data.results.map((r) => (
-                    <div>
-                      <dd class="text-3xl font-semibold sm:text-5xl">{r.value}</dd>
-                      <dt class="mt-1 text-xs text-white/55 sm:text-sm">{r.label}</dt>
-                    </div>
-                  ))}
-                </dl>
+              <div
+                class="flex h-full w-full flex-col justify-between p-6 text-white sm:p-10"
+                style={p.data.color
+                  ? `background: linear-gradient(165deg, ${p.data.color} 0%, color-mix(in oklab, ${p.data.color}, black 22%) 55%, color-mix(in oklab, ${p.data.color}, black 48%) 100%)`
+                  : 'background: radial-gradient(60% 80% at 50% 0%, rgba(151,239,73,0.22), transparent 70%), #0d0d0d'}
+              >
+                {p.data.logo ? (
+                  <span class="inline-flex h-9 w-fit items-center rounded-lg bg-white px-3 sm:h-12 sm:rounded-xl sm:px-3.5">
+                    <Image src={p.data.logo} alt={`Logo de ${p.data.title}`} height={64} format="webp" quality={90} loading="lazy" decoding="async" class="h-5 w-auto sm:h-7" />
+                  </span>
+                ) : (
+                  <p class="text-sm font-medium text-white/60">{p.data.sector}</p>
+                )}
+                <div>
+                  {p.data.headline && <p class="max-w-[16ch] text-balance text-2xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">{p.data.headline}</p>}
+                  <dl class:list={['grid gap-4 sm:gap-8', p.data.headline ? 'mt-4 grid-cols-3 border-t border-white/20 pt-4 sm:mt-7 sm:pt-6' : 'grid-cols-2']}>
+                    {(p.data.headline ? p.data.results.slice(1, 4) : p.data.results).map((r) => (
+                      <div>
+                        <dd class:list={['font-semibold', p.data.headline ? 'text-lg sm:text-3xl' : 'text-3xl sm:text-5xl']}>{r.value}</dd>
+                        <dt class="mt-1 text-[0.65rem] leading-snug text-white/70 sm:text-sm">{r.label}</dt>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </div>
             )}
           </div>

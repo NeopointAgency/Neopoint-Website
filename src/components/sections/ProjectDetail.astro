@@ -9,7 +9,7 @@ import { site } from '../../data/site';
 
 interface Props { project: Project; prev?: Project; next?: Project; related: Project[] }
 const { project, prev, next, related } = Astro.props;
-const { title, sector, url, cover, logo, gallery, results, category, preview, testimonial, tagline } = project.data;
+const { title, sector, url, cover, logo, color, gallery, results, category, preview, testimonial, tagline } = project.data;
 const { Content } = await render(project);
 
 // Frase del hero: la del proyecto o, si no hay, la primera oración de la descripción
@@ -26,6 +26,7 @@ const notes = results.filter((r) => r.note);
 <article>
   <!-- Hero oscuro: título grande, resultados clave y el sitio en pantalla grande que se endereza al hacer scroll -->
   <section class="ink-glow -mt-16 pt-16 text-white">
+    {color && <div class="pointer-events-none absolute -left-[10%] -top-[30%] -z-10 h-[90%] w-[70%] rounded-full opacity-45 blur-3xl" style={`background: radial-gradient(closest-side, ${color}, transparent)`} aria-hidden="true"></div>}
     <div class="container-x pt-10 sm:pt-14">
       <nav aria-label="Migas de pan" class="text-sm text-white/40">
         <ol class="flex flex-wrap items-center gap-2">

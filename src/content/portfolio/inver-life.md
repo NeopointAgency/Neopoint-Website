@@ -5,6 +5,8 @@ sector: "Funnel de citas · Planes de retiro"
 order: 0.7
 featured: false
 logo: "../../assets/portfolio/inver-life/logo.png"
+color: "#1284dd"
+headline: "+225 citas agendadas en 9 meses"
 tagline: "Más de 225 citas agendadas y 6 ventas cerradas para una firma de planes de retiro."
 results:
   - { value: "+225", label: "Citas agendadas" }
