@@ -131,13 +131,13 @@ const jsonLd = [
 
   {funnels.length > 0 && (
     <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="cases-title">
-      <div class="container-x grid gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-5">
-          <SectionHeading id="cases-title" eyebrow="Caso de éxito" title="Un funnel que llena la agenda" description="Preventa inmobiliaria: prospectos calificados, listos para dar el siguiente paso." align="left" />
-          <div class="mt-8"><Button href="/portafolio/" variant="secondary">Ver portafolio completo</Button></div>
+      <div class="container-x">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading id="cases-title" eyebrow="Casos de éxito" title="Embudos que llenan la agenda" description="Retiro, seguros, software e inmobiliario: prospectos que agendan, medidos con números reales." align="left" />
+          <Button href="/portafolio/" variant="secondary" class="shrink-0 self-start">Ver portafolio completo</Button>
         </div>
-        <ul class="grid gap-6 lg:col-span-7" role="list">
-          {funnels.map((p) => <li class="reveal"><ProjectCard project={p} /></li>)}
+        <ul class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2" role="list">
+          {funnels.map((p) => <li class="reveal"><ProjectCard project={p} sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw" /></li>)}
         </ul>
       </div>
     </section>

@@ -16,6 +16,8 @@ const portfolio = defineCollection({
       /** Frase corta para el hero del proyecto. Si falta, se usa la primera oración de la descripción. */
       tagline: z.string().optional(),
       cover: image().optional(),
+      /** Logo del cliente (sobre fondo transparente). Se muestra en una ficha blanca en los casos sin captura. */
+      logo: image().optional(),
       gallery: z.array(image()).default([]),
       results: z
         .array(z.object({ value: z.string(), label: z.string(), note: z.string().optional() }))

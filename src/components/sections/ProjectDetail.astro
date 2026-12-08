@@ -9,7 +9,7 @@ import { site } from '../../data/site';
 
 interface Props { project: Project; prev?: Project; next?: Project; related: Project[] }
 const { project, prev, next, related } = Astro.props;
-const { title, sector, url, cover, gallery, results, category, preview, testimonial, tagline } = project.data;
+const { title, sector, url, cover, logo, gallery, results, category, preview, testimonial, tagline } = project.data;
 const { Content } = await render(project);
 
 // Frase del hero: la del proyecto o, si no hay, la primera oración de la descripción
@@ -39,6 +39,11 @@ const notes = results.filter((r) => r.note);
 
       <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
         <div class="lg:col-span-7">
+          {logo && (
+            <span class="hero-in mb-6 flex h-14 w-fit items-center rounded-2xl bg-white px-4 shadow-[0_16px_40px_-16px_rgb(0_0_0/0.8)]">
+              <Image src={logo} alt={`Logo de ${title}`} height={72} format="webp" quality={90} loading="eager" class="h-8 w-auto" />
+            </span>
+          )}
           <p class="hero-in inline-flex flex-wrap items-center gap-2 rounded-pill border border-white/12 bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-white/75">
             <span class="size-1.5 rounded-full bg-lime" aria-hidden="true"></span>
             {sector}
@@ -127,7 +132,7 @@ const notes = results.filter((r) => r.note);
         <div class="card-surface p-7 sm:p-9">
           <h2 class="text-sm font-medium text-muted">Ficha</h2>
           <dl class="mt-5 divide-y divide-line text-[0.95rem]">
-            <div class="flex justify-between gap-4 py-3"><dt class="text-muted">Tipo</dt><dd class="font-medium text-text">{category === 'funnel' ? 'Funnel de captación' : 'Sitio web'}</dd></div>
+            <div class="flex justify-between gap-4 py-3"><dt class="text-muted">Tipo</dt><dd class="font-medium text-text">{category === 'funnel' ? 'Generación de leads' : 'Sitio web'}</dd></div>
             <div class="flex justify-between gap-4 py-3"><dt class="text-muted">Sector</dt><dd class="text-right font-medium text-text">{sector}</dd></div>
             <div class="flex justify-between gap-4 py-3"><dt class="text-muted">Agencia</dt><dd class="font-medium text-text">Neopoint</dd></div>
             {url && (
