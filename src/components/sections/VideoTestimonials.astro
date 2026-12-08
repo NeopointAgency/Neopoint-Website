@@ -1,0 +1,262 @@
+---
+/**
+ * Slider grande de testimonios en video para el home.
+ * Cada tarjeta lleva de fondo un clip corto en bucle (sin audio, /video/preview/*.mp4, ~200 KB)
+ * y el texto al frente. Al tocarla se abre el testimonio completo con sonido.
+ * Los clips solo se descargan y reproducen mientras la tarjeta está en pantalla.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import { getProjects, projectHref } from '../../lib/portfolio';
+
+// Clip de vista previa por proyecto (recorte vertical 4:5 del testimonio) y duración del video completo
+const previews: Record<string, { clip: string; duration: string }> = {
+  'morado-bienes-raices': { clip: 'morado', duration: '1:09' },
+  'azapro-roofing': { clip: 'azapro', duration: '0:53' },
+  'sweet-spa': { clip: 'sweetspa', duration: '0:43' },
+  bajiopack: { clip: 'bajiopack', duration: '0:59' },
+};
+
+const items = (await getProjects())
+  .filter((p) => p.data.testimonial && previews[p.id])
+  .map((p) => ({
+    ...p.data.testimonial!,
+    project: p.data.title,
+    href: projectHref(p),
+    duration: previews[p.id].duration,
+    preview: `/video/preview/${previews[p.id].clip}.mp4`,
+    previewPoster: `/video/preview/${previews[p.id].clip}.jpg`,
+  }));
+
+// La pista se repite para el bucle infinito; con 4 tarjetas, dos copias cubren pantallas anchas
+const copies = [0, 1];
+---
+
+<section class="vt overflow-hidden border-b border-white/10 bg-ink py-20 text-white sm:py-28" aria-labelledby="vt-title">
+  <div class="container-x flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <SectionHeading id="vt-title"
+      eyebrow="Testimonios en video"
+      title="No lo decimos nosotros. Lo dicen ellos."
+      description="Clientes reales contando qué cambió en su negocio. Toca cualquiera para escucharlo completo."
+      tone="dark"
+    />
+    <p class="reveal flex items-center gap-2 text-sm font-medium text-white/60">
+      <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-lime/60"></span><span class="relative inline-flex size-2 rounded-full bg-lime"></span></span>
+      {items.length} historias reales
+    </p>
+  </div>
+
+  <div class="vt-viewport mt-12 sm:mt-14">
+    <ul class="vt-track flex w-max gap-4 sm:gap-5" role="list">
+      {copies.map((copy) =>
+        items.map((t) => (
+          <li class="vt-card" aria-hidden={copy === 1 ? 'true' : undefined}>
+            <button
+              type="button"
+              class="vt-open group @container relative block h-full w-full overflow-hidden rounded-card bg-ink-soft text-left text-white"
+              tabindex={copy === 1 ? -1 : undefined}
+              aria-label={`Ver el testimonio de ${t.author}, ${t.role ?? t.project}`}
+              data-video={t.video}
+              data-poster={t.poster}
+              data-vertical={t.vertical ? 'true' : undefined}
+              data-author={t.author}
+              data-role={t.role ?? t.project}
+              data-quote={t.quote}
+              data-href={t.href}
+            >
+              <video
+                class="vt-bg absolute inset-0 size-full object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-[1.04]"
+                poster={t.previewPoster}
+                data-src={t.preview}
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+              ></video>
+              <span class="absolute inset-0 bg-[linear-gradient(to_top,rgb(10_10_10/0.96)_0%,rgb(10_10_10/0.84)_32%,rgb(10_10_10/0.25)_60%,rgb(10_10_10/0.05)_75%,rgb(10_10_10/0.4)_100%)]" aria-hidden="true"></span>
+              <span class="vt-sheen" aria-hidden="true"></span>
+
+              <span class="absolute inset-x-4 top-4 flex items-center justify-between gap-3 @[22rem]:inset-x-5 @[22rem]:top-5">
+                <span class="vt-chip truncate">{t.role ?? t.project}</span>
+                <span class="vt-chip shrink-0 tabular-nums">
+                  <svg class="size-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></svg>
+                  {t.duration}
+                </span>
+              </span>
+
+              <span class="absolute inset-x-5 bottom-5 flex flex-col @[22rem]:inset-x-7 @[22rem]:bottom-7">
+                <span class="text-lg font-medium leading-snug @[22rem]:text-[1.4rem] @[22rem]:leading-[1.3] @[27rem]:text-[1.6rem]">“{t.quote}”</span>
+                <span class="mt-5 flex items-center justify-between gap-4 border-t border-white/10 pt-4 @[22rem]:mt-6 @[22rem]:pt-5">
+                  <span class="min-w-0">
+                    <span class="block truncate font-medium">{t.author}</span>
+                    <span class="block truncate text-sm text-white/55">{t.project}</span>
+                  </span>
+                  <span class="btn-inverse inline-flex size-10 shrink-0 items-center justify-center gap-2 rounded-btn text-[0.95rem] font-medium whitespace-nowrap transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-y-px @[24rem]:h-11 @[24rem]:w-auto @[24rem]:px-5">
+                    <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></svg>
+                    <span class="hidden @[24rem]:inline">Ver testimonio</span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </li>
+        )),
+      )}
+    </ul>
+  </div>
+
+  <!-- Testimonio completo con sonido -->
+  <dialog class="vt-dialog m-auto w-[min(64rem,calc(100vw-2rem))] max-w-none overflow-visible bg-transparent p-0 text-white backdrop:bg-black/80 backdrop:backdrop-blur-sm" aria-label="Testimonio en video">
+    <div class="vt-dialog-inner card-ink grid overflow-hidden bg-ink-soft shadow-2xl">
+      <div class="vt-player relative bg-black">
+        <video class="size-full object-contain" controls playsinline></video>
+      </div>
+      <div class="flex flex-col justify-end p-6 sm:p-8">
+        <p class="vt-d-quote text-xl font-medium leading-snug sm:text-2xl"></p>
+        <p class="mt-5 border-t border-white/10 pt-5 text-sm"><span class="vt-d-author block font-medium"></span><span class="vt-d-role block text-white/60"></span></p>
+        <Button href="#" variant="glass" icon={false} class="vt-d-link mt-6 w-fit">Ver el proyecto<svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></Button>
+      </div>
+    </div>
+    <button type="button" autofocus class="vt-close btn-inverse absolute -top-3 -right-3 grid size-10 place-items-center rounded-btn sm:-top-4 sm:-right-4" aria-label="Cerrar video">
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  </dialog>
+</section>
+
+<style>
+  .vt-card {
+    width: clamp(17.5rem, 31vw, 30rem);
+    aspect-ratio: 4 / 5;
+  }
+  /* Mismo acabado que las tarjetas ilustradas (.gcard): borde interior, brillo arriba y barrido de luz al pasar el cursor */
+  .vt-open {
+    isolation: isolate;
+    transition: transform 0.7s var(--ease-out-expo);
+  }
+  .vt-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.14);
+    transition: box-shadow 0.7s var(--ease-out-expo);
+  }
+  .vt-open:hover { transform: translateY(-4px); }
+  .vt-open:hover::after { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 1px 0 rgb(255 255 255 / 0.2); }
+  .vt-sheen {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.07) 50%, transparent 62%);
+    transform: translateX(-30%);
+    transition: transform 1.2s var(--ease-out-expo);
+  }
+  .vt-open:hover .vt-sheen { transform: translateX(30%); }
+  /* Etiqueta: la misma píldora cuadrada de las listas de servicios, con desenfoque para leerse sobre el video */
+  .vt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.8125rem;
+    color: rgb(255 255 255 / 0.8);
+    background: rgb(10 10 10 / 0.45);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(10px);
+  }
+  .vt-track { padding-block: 4px; } /* aire para que la tarjeta suba al pasar el cursor */
+  /* Difuminado en los bordes laterales */
+  .vt-viewport {
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .vt-track {
+    padding-right: 1.25rem; /* igual al gap: el bucle no salta */
+    animation: vt-scroll 70s linear infinite;
+    will-change: transform;
+  }
+  @media (max-width: 639px) { .vt-track { padding-right: 1rem; animation-duration: 55s; } }
+  .vt-viewport:hover .vt-track,
+  .vt-viewport:focus-within .vt-track,
+  .vt.is-open .vt-track { animation-play-state: paused; }
+  @keyframes vt-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vt-track { animation: none; }
+    .vt-open, .vt-sheen { transition: none; }
+    .vt-viewport { overflow-x: auto; scroll-snap-type: x mandatory; }
+    .vt-card { scroll-snap-align: center; }
+  }
+
+  /* Ventana: horizontal → video arriba; vertical → video a la izquierda */
+  .vt-dialog[open] { animation: vt-pop 0.35s var(--ease-out-expo); }
+  .vt-player { aspect-ratio: 16 / 9; }
+  .vt-dialog[data-vertical] { width: min(56rem, calc(100vw - 2rem)); }
+  .vt-dialog[data-vertical] .vt-player { aspect-ratio: 9 / 16; max-height: 78svh; }
+  @media (min-width: 768px) {
+    .vt-dialog[data-vertical] .vt-dialog-inner { grid-template-columns: auto 1fr; }
+    .vt-dialog[data-vertical] .vt-player { height: min(78svh, 40rem); }
+  }
+  @keyframes vt-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.vt');
+  if (section) {
+    const bgVideos = [...section.querySelectorAll<HTMLVideoElement>('.vt-bg')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Los clips de fondo solo cargan y corren mientras se ven
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting && !section.classList.contains('is-open')) {
+            if (!v.src) v.src = v.dataset.src!;
+            if (!reduce) v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: '0px 120px', threshold: 0.15 },
+    );
+    bgVideos.forEach((v) => io.observe(v));
+
+    const dialog = section.querySelector<HTMLDialogElement>('.vt-dialog')!;
+    const player = dialog.querySelector<HTMLVideoElement>('video')!;
+    const $ = (sel: string) => dialog.querySelector<HTMLElement>(sel)!;
+
+    section.querySelectorAll<HTMLButtonElement>('.vt-open').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = btn.dataset;
+        $('.vt-d-quote').textContent = `“${d.quote}”`;
+        $('.vt-d-author').textContent = d.author!;
+        $('.vt-d-role').textContent = d.role!;
+        ($('.vt-d-link') as HTMLAnchorElement).href = d.href!;
+        dialog.toggleAttribute('data-vertical', d.vertical === 'true');
+        player.poster = d.poster!;
+        player.src = d.video!;
+        section.classList.add('is-open');
+        bgVideos.forEach((v) => v.pause());
+        dialog.showModal();
+        player.play().catch(() => {});
+      });
+    });
+
+    const close = () => dialog.close();
+    $('.vt-close').addEventListener('click', close);
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+    dialog.addEventListener('close', () => {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      section.classList.remove('is-open');
+      bgVideos.forEach((v) => { if (v.src && !reduce) { io.unobserve(v); io.observe(v); } });
+    });
+  }
+</script>
