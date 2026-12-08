@@ -1,41 +1,102 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
+import GoogleG from '../ui/GoogleG.astro';
 import { testimonials } from '../../data/home';
+import { site } from '../../data/site';
 
 // Tres columnas con reparto alternado; cada columna se duplica para el bucle infinito.
 const columns = [0, 1, 2].map((c) => testimonials.filter((_, i) => i % 3 === c));
 const directions = ['up', 'down', 'up'] as const;
 const durations = ['46s', '54s', '50s'];
+
+const { rating, count, url: reviewsUrl } = site.googleReviews;
+const ratingLabel = rating.toFixed(1);
+
+// Avatares con los colores que usa Google para las iniciales: misma persona, mismo color.
+const avatarColors = ['#1a73e8', '#e8710a', '#188038', '#d93025', '#9334e6', '#12b5cb', '#e52592', '#5f6368'];
+const avatarColor = (name: string) =>
+  avatarColors[[...name].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % avatarColors.length];
+const starPath = 'M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5Z';
 ---
 
 <section class="py-20 sm:py-28" aria-labelledby="testimonials-title">
   <div class="container-x">
-    <SectionHeading id="testimonials-title"
-      eyebrow="Testimonios"
-      title="Lo que dicen nuestros clientes"
-      description="Reseñas reales de negocios con los que hemos trabajado."
-    />
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading id="testimonials-title"
+        eyebrow="Testimonios"
+        title="Lo que dicen nuestros clientes"
+        description="Reseñas reales que nuestros clientes dejaron en nuestro perfil de Google."
+      />
+
+      <!-- Resumen de calificación en Google -->
+      <div class="reveal flex w-full flex-wrap items-center gap-x-5 gap-y-4 rounded-card border border-line bg-paper p-4 shadow-lift sm:w-auto sm:p-5">
+        <div class="flex items-center gap-4">
+          <span class="grid size-14 shrink-0 place-items-center rounded-2xl border border-line bg-paper-soft">
+            <GoogleG class="size-8" />
+          </span>
+          <div>
+            <p class="text-sm font-semibold text-text">Calificación en Google</p>
+            <div class="mt-0.5 flex items-center gap-2">
+              <span class="text-3xl font-semibold leading-none tracking-tight text-text">{ratingLabel}</span>
+              <span class="flex gap-0.5 text-[#fbbc04]" role="img" aria-label={`${ratingLabel} de 5 estrellas`}>
+                {Array.from({ length: 5 }).map(() => (
+                  <svg class="size-[1.15rem]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d={starPath} /></svg>
+                ))}
+              </span>
+            </div>
+            <p class="mt-1 text-xs text-muted">Basado en {count} reseñas</p>
+          </div>
+        </div>
+        {reviewsUrl && (
+          <a
+            href={reviewsUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-text transition hover:border-text"
+          >
+            Ver en Google
+            <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+          </a>
+        )}
+      </div>
+    </div>
 
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {columns.map((items, c) => (
         <div
-          class:list={['t-col relative h-[34rem] overflow-hidden', c === 1 && 'hidden sm:block', c === 2 && 'hidden lg:block']}
+          class:list={['t-col relative h-[36rem] overflow-hidden', c === 1 && 'hidden sm:block', c === 2 && 'hidden lg:block']}
           data-direction={directions[c]}
           style={`--dur: ${durations[c]}`}
         >
           <ul class="t-track flex flex-col gap-4" role="list">
             {[0, 1].map((copy) =>
-              items.map(({ quote, author }) => (
-                <li aria-hidden={copy === 1 ? 'true' : undefined}>
-                  <figure class="card-surface p-6">
-                    <blockquote class="text-[1.02rem] leading-relaxed text-text"><p>{quote}</p></blockquote>
-                    <figcaption class="mt-4 flex items-center gap-2.5 text-sm text-muted">
-                      <span class="inline-flex size-7 items-center justify-center rounded-full border border-line bg-paper text-xs font-medium text-text" aria-hidden="true">{author.trim().charAt(0).toUpperCase()}</span>
-                      {author}
-                    </figcaption>
-                  </figure>
-                </li>
-              )),
+              items.map(({ quote, author }) => {
+                const name = author.trim();
+                return (
+                  <li aria-hidden={copy === 1 ? 'true' : undefined}>
+                    <figure class="review-card rounded-card border border-line bg-paper p-5 sm:p-6">
+                      <figcaption class="flex items-center gap-3">
+                        <span
+                          class="grid size-10 shrink-0 place-items-center rounded-full text-base font-medium text-white"
+                          style={`background:${avatarColor(name)}`}
+                          aria-hidden="true"
+                        >{name.charAt(0).toUpperCase()}</span>
+                        <span class="min-w-0 flex-1 leading-tight">
+                          <span class="block truncate text-[0.95rem] font-semibold text-text">{name}</span>
+                          <span class="mt-0.5 block text-xs text-muted">Reseña en Google</span>
+                        </span>
+                        <GoogleG class="size-5 shrink-0" />
+                      </figcaption>
+                      <div class="mt-4 flex gap-0.5 text-[#fbbc04]" role="img" aria-label="5 de 5 estrellas">
+                        {Array.from({ length: 5 }).map(() => (
+                          <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d={starPath} /></svg>
+                        ))}
+                      </div>
+                      <blockquote class="mt-3 text-[1rem] leading-relaxed text-text"><p>{quote}</p></blockquote>
+                    </figure>
+                  </li>
+                );
+              }),
             )}
           </ul>
         </div>
@@ -45,6 +106,17 @@ const durations = ['46s', '54s', '50s'];
 </section>
 
 <style>
+  /* Tarjeta tipo reseña de Google: blanca, con sombra suave que se eleva al pasar el cursor */
+  .review-card {
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -14px rgb(0 0 0 / 0.14);
+    transition: box-shadow 0.3s var(--ease-out-expo), border-color 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+  }
+  .review-card:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 18px 40px -18px rgb(0 0 0 / 0.24);
+    transform: translateY(-2px);
+  }
+
   /* Difuminado en los extremos superior e inferior de cada columna */
   .t-col {
     mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);

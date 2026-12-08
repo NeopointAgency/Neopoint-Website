@@ -18,6 +18,16 @@ export const site = {
   whatsappFunnel: 'neopoint-whatsapp',
   whatsapp: '524611157374',
   foundingYear: 2021,
+  /**
+   * Resumen del perfil de Google que se muestra junto a las reseñas.
+   * TODO: confirmar calificación y total con el perfil real, y pegar el link a las reseñas
+   * (Google Maps → Compartir → copiar enlace). Si `url` está vacío, no se muestra el botón.
+   */
+  googleReviews: {
+    rating: 5.0,
+    count: 16,
+    url: '',
+  },
   social: {
     // Agrega aquí las URLs cuando estén disponibles
     instagram: '',
