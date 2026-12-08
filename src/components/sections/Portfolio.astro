@@ -1,8 +1,13 @@
 ---
+/**
+ * Portafolio en el home: un caso destacado en grande (el primero con resultados medibles),
+ * dos proyectos medianos y tres chicos. Los que tienen testimonio en video llevan etiqueta.
+ */
+import { Image } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import Button from '../ui/Button.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
-import { getFeaturedProjects, type Project } from '../../lib/portfolio';
+import { getFeaturedProjects, getProjects, projectHref, type Project } from '../../lib/portfolio';
 
 interface Props { projects?: Project[]; title?: string; description?: string; eyebrow?: string }
 const {
@@ -11,16 +16,118 @@ const {
   title = 'Nuestro trabajo habla por nosotros',
   description = 'Sitios, tiendas y funnels de negocios reales.',
 } = Astro.props;
+
+const total = (await getProjects()).length;
+
+// Caso destacado: el primer proyecto con resultados y captura real; si no hay, el primero de la lista
+const feature = projects.find((p) => p.data.results.length > 0 && p.data.cover && p.data.preview === 'desktop') ?? projects[0];
+const rest = projects.filter((p) => p !== feature);
+const f = feature.data;
+const lead = f.tagline ?? feature.body?.trim().match(/^[^.!?]+[.!?]/)?.[0];
+const stats = f.results.slice(0, 2);
+const domain = f.url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
 <section class="border-t border-line py-20 sm:py-28" aria-labelledby="portfolio-title">
   <div class="container-x">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <SectionHeading id="portfolio-title" {eyebrow} {title} {description} />
-      <Button href="/portafolio/" variant="secondary" class="shrink-0 self-start">Ver todos los proyectos</Button>
+      <Button href="/portafolio/" variant="secondary" class="shrink-0 self-start">Ver los {total} proyectos</Button>
     </div>
-    <ul class="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" role="list">
-      {projects.map((p, i) => <li class="reveal"><ProjectCard project={p} eager={i < 3} /></li>)}
+
+    <!-- Caso destacado -->
+    <a href={projectHref(feature)} class="pf-feature group reveal mt-12 grid text-white lg:grid-cols-12">
+      <div class="flex flex-col p-7 sm:p-10 lg:col-span-5 lg:py-12 lg:pl-12 lg:pr-4">
+        <p class="flex flex-wrap items-center gap-2 text-sm">
+          <span class="inline-flex items-center gap-2 rounded-lg bg-white/[0.07] px-2.5 py-1 font-medium text-white/85 ring-1 ring-white/10">
+            <span class="size-1.5 rounded-full bg-lime" aria-hidden="true"></span>Caso destacado
+          </span>
+          <span class="text-white/50">{f.sector}</span>
+        </p>
+        <h3 class="mt-6 text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-[2.75rem]">{f.title}</h3>
+        {lead && <p class="mt-4 max-w-md text-lg leading-relaxed text-white/60">{lead}</p>}
+
+        {stats.length > 0 && (
+          <dl class="mt-8 grid grid-cols-2 border-y border-white/10">
+            {stats.map((r, i) => (
+              <div class:list={['flex flex-col-reverse justify-end py-5', i > 0 && 'border-l border-white/10 pl-5']}>
+                <dt class="mt-1.5 text-sm leading-snug text-white/55">{r.label}</dt>
+                <dd class="text-3xl font-semibold tracking-tight text-lime sm:text-4xl">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <span class="mt-auto block pt-8"><span class="btn-inverse inline-flex h-11 w-fit items-center gap-2 rounded-btn px-5 text-[0.95rem] font-medium transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-y-px">
+          Ver el caso
+          <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </span></span>
+      </div>
+
+      <!-- El sitio asoma desde la esquina inferior derecha -->
+      <div class="relative min-h-64 pl-7 sm:min-h-80 sm:pl-10 lg:col-span-7 lg:min-h-[30rem] lg:pl-6 lg:pt-12">
+        <div class="pf-shot absolute inset-y-0 right-0 left-7 top-0 overflow-hidden rounded-tl-2xl border-l border-t border-white/12 bg-[#151515] sm:left-10 lg:left-6 lg:top-12">
+          <div class="flex items-center gap-3 border-b border-white/[0.07] px-4 py-2.5" aria-hidden="true">
+            <span class="flex gap-1.5"><i class="size-2 rounded-full bg-white/20"></i><i class="size-2 rounded-full bg-white/20"></i><i class="size-2 rounded-full bg-white/20"></i></span>
+            {domain && <span class="rounded-md bg-white/[0.06] px-3 py-0.5 text-xs text-white/50">{domain}</span>}
+          </div>
+          {f.cover && (
+            <Image src={f.cover} alt={`Sitio web de ${f.title}`} widths={[640, 960, 1280]} sizes="(min-width: 1024px) 640px, 100vw" format="webp" quality={85} loading="lazy" decoding="async" class="size-full object-cover object-left-top" />
+          )}
+        </div>
+      </div>
+      <span class="pf-sheen" aria-hidden="true"></span>
+    </a>
+
+    <!-- Dos medianos y tres chicos -->
+    <ul class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-6" role="list">
+      {rest.map((p, i) => (
+        <li class:list={['reveal', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2', rest.length % 2 === 1 && i === rest.length - 1 && 'sm:max-lg:col-span-2']}>
+          <ProjectCard project={p} badge sizes={i < 2 ? '(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw' : undefined} />
+        </li>
+      ))}
     </ul>
   </div>
 </section>
+
+<style>
+  /* Mismo acabado que las tarjetas ilustradas (.gcard): degradado oscuro, borde interior y barrido de luz */
+  .pf-feature {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: var(--radius-card);
+    background: radial-gradient(130% 100% at 8% 0%, #404040 0%, #232323 38%, #0d0d0d 100%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.07),
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 24px 48px -32px rgb(0 0 0 / 0.6);
+    transition: transform 0.7s var(--ease-out-expo), box-shadow 0.7s var(--ease-out-expo);
+  }
+  .pf-feature:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.16),
+      0 36px 60px -30px rgb(0 0 0 / 0.7);
+  }
+  .pf-shot {
+    box-shadow: -30px -20px 80px -30px rgb(0 0 0 / 0.8);
+    transition: transform 0.9s var(--ease-out-expo);
+    transform-origin: 100% 100%;
+  }
+  .pf-feature:hover .pf-shot { transform: translate(-6px, -6px) scale(1.015); }
+  .pf-sheen {
+    position: absolute;
+    inset: -20%;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.06) 50%, transparent 62%);
+    transform: translateX(-30%);
+    transition: transform 1.2s var(--ease-out-expo);
+  }
+  .pf-feature:hover .pf-sheen { transform: translateX(30%); }
+  @media (prefers-reduced-motion: reduce) {
+    .pf-feature, .pf-shot, .pf-sheen { transition: none; }
+  }
+</style>

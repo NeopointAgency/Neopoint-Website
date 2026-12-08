@@ -3,16 +3,17 @@ import { Image } from 'astro:assets';
 import { projectHref, type Project } from '../../lib/portfolio';
 import DevicePreview from './DevicePreview.astro';
 
-interface Props { project: Project; eager?: boolean; class?: string }
-const { project, eager = false, class: className = '' } = Astro.props;
-const { title, sector, cover, results, preview } = project.data;
+/** `badge` marca los proyectos que tienen testimonio en video. */
+interface Props { project: Project; eager?: boolean; badge?: boolean; sizes?: string; class?: string }
+const { project, eager = false, badge = false, sizes = '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw', class: className = '' } = Astro.props;
+const { title, sector, cover, results, preview, testimonial } = project.data;
 const href = projectHref(project);
 ---
 
 <a href={href} class:list={['group block', className]}>
   <div class="relative overflow-hidden rounded-card border border-line bg-surface">
     {cover ? (
-      <DevicePreview src={cover} alt={`Vista del proyecto ${title}`} {preview} {eager} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+      <DevicePreview src={cover} alt={`Vista del proyecto ${title}`} {preview} {eager} {sizes} />
     ) : (
       <div class="flex aspect-[4/3] w-full flex-col justify-end bg-ink p-6 text-white">
         <dl class="grid grid-cols-2 gap-4">
@@ -29,6 +30,12 @@ const href = projectHref(project);
       <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-xs font-medium text-white">
         <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
         Full mobile
+      </span>
+    )}
+    {badge && testimonial && (
+      <span class="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-lg bg-ink/60 px-2.5 py-1 text-xs font-medium text-white/90 ring-1 ring-inset ring-white/10 backdrop-blur-md">
+        <svg class="size-2.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z" /></svg>
+        Testimonio en video
       </span>
     )}
   </div>
