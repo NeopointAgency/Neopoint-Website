@@ -1,0 +1,8 @@
+---
+import LocalLanding from '../../components/sections/LocalLanding.astro';
+import { localPages } from '../../data/local';
+
+const page = localPages.find((p) => p.path === '/marketing-inmobiliario-queretaro/')!;
+---
+
+<LocalLanding {page} />
