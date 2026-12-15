@@ -13,7 +13,7 @@ import ClientsMarquee from '../../components/sections/ClientsMarquee.astro';
 import Results from '../../components/sections/Results.astro';
 import Testimonials from '../../components/sections/Testimonials.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
-import { icons } from '../../lib/icons';
+import Specialties from '../../components/sections/Specialties.astro';
 import { getProjects } from '../../lib/portfolio';
 import { site } from '../../data/site';
 
@@ -21,7 +21,7 @@ const funnels = (await getProjects()).filter((p) => p.data.category === 'funnel'
 
 const title = 'Generación de Leads en México | Lead Gen Agency | Neopoint';
 const description =
-  'Campañas en Meta y Google con embudos que filtran y califican. A ti solo llegan los que sí quieren comprar. Sector inmobiliario, solar y tech.';
+  'Campañas en Meta y Google con embudos que filtran y califican. A ti solo llegan los que sí quieren comprar. Especialistas en inmobiliario, asesoría patrimonial y agencias de marketing.';
 
 const steps = [
   { lead: '01 · Primero', title: 'Un anuncio que habla claro', text: 'Le decimos a tu cliente lo que quiere oír: qué vendes, para quién y por qué tú.', graphic: AdGraphic },
@@ -29,11 +29,6 @@ const steps = [
   { lead: '03 · Al final', title: 'Seguimiento hasta la cita', text: 'Conversación y recordatorios para que el lead se vuelva cita, y la cita venta.', graphic: ChatGraphic },
 ];
 
-const sectors = [
-  { icon: icons.building, title: 'Sector inmobiliario', items: ['Desarrolladores inmobiliarios', 'Arquitectura', 'Venta de preventa'] },
-  { icon: icons.sun, title: 'Sector solar', items: ['Paneles solares residenciales', 'Proyectos comerciales', 'Financiamiento'] },
-  { icon: icons.chip, title: 'Sector tech', items: ['Software y SaaS', 'Servicios digitales', 'Demos y agendas'] },
-];
 
 const faqs = [
   { q: '¿En qué plataformas hacen las campañas?', a: 'Meta (Facebook e Instagram) y Google. Elegimos según tu sector y dónde está tu cliente.' },
@@ -107,27 +102,7 @@ const jsonLd = [
     </div>
   </section>
 
-  <section class="py-20 sm:py-28" aria-labelledby="sectors-title">
-    <div class="container-x">
-      <SectionHeading id="sectors-title" eyebrow="Sectores" title="Sectores donde ya sabemos qué funciona" description="Conocemos cómo compra la gente en estos sectores y armamos el embudo a su medida." />
-      <ul class="mt-12 grid gap-5 lg:grid-cols-3" role="list">
-        {sectors.map(({ icon, title, items }) => (
-          <li class="reveal card-surface p-7">
-            <span class="inline-flex size-10 items-center justify-center rounded-xl border border-line bg-paper text-text">
-              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} />
-            </span>
-            <h3 class="mt-5 text-xl font-semibold text-text">{title}</h3>
-            <ul class="mt-4 space-y-2 text-muted">
-              {items.map((it) => (
-                <li class="flex items-center gap-2"><span class="size-1 rounded-full bg-faint" aria-hidden="true"></span>{it}</li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-      <div class="mt-10 flex justify-center"><Button href={site.bookingUrl} icon={false}>Agendar diagnóstico</Button></div>
-    </div>
-  </section>
+  <Specialties eyebrow="Especialidades" title="Industrias donde ya sabemos qué funciona" description="Conocemos cómo compra la gente en estas industrias y armamos el embudo a su medida." />
 
   {funnels.length > 0 && (
     <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="cases-title">

@@ -1,4 +1,5 @@
 import { site } from './site';
+import { specialties, specialtyHref } from './specialties';
 
 export type NavItem = { label: string; href: string };
 
@@ -16,6 +17,7 @@ export const footerNav = {
     { label: 'Páginas web en Celaya', href: '/paginas-web-celaya/' },
     { label: 'Páginas web en Querétaro', href: '/paginas-web-queretaro/' },
   ],
+  especialidades: specialties.map((s) => ({ label: s.name, href: specialtyHref(s) })),
   empresa: [
     { label: 'Portafolio', href: '/portafolio/' },
     { label: 'Nosotros', href: '/nosotros/' },

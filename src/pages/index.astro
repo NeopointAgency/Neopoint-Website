@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
 import ClientsMarquee from '../components/sections/ClientsMarquee.astro';
 import Services from '../components/sections/Services.astro';
+import Specialties from '../components/sections/Specialties.astro';
 import HowWeWork from '../components/sections/HowWeWork.astro';
 import Portfolio from '../components/sections/Portfolio.astro';
 import VideoTestimonials from '../components/sections/VideoTestimonials.astro';
@@ -11,6 +12,7 @@ import Testimonials from '../components/sections/Testimonials.astro';
 import FinalCta from '../components/sections/FinalCta.astro';
 import { site } from '../data/site';
 import { services } from '../data/home';
+import { specialties } from '../data/specialties';
 
 const title = 'Neopoint | Diseño Web y Generación de Leads en México';
 const description =
@@ -34,6 +36,7 @@ const jsonLd = [
         itemOffered: { '@type': 'Service', name: s.title, url: `${site.url}${s.href}`, description: s.description },
       })),
     },
+    knowsAbout: specialties.map((s) => s.seo.serviceType),
   },
 ];
 ---
@@ -42,6 +45,7 @@ const jsonLd = [
   <HomeHero />
   <ClientsMarquee />
   <Services />
+  <Specialties />
   <HowWeWork />
   <Portfolio />
   <VideoTestimonials />

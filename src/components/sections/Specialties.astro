@@ -1,0 +1,50 @@
+---
+/**
+ * Sección «Especialidades»: las tres industrias donde hacemos captación de clientes,
+ * cada tarjeta enlaza a su landing (/marketing-<slug>/). `exclude` la usa la propia landing
+ * para mostrar solo las otras dos.
+ */
+import SectionHeading from '../ui/SectionHeading.astro';
+import { specialties, specialtyHref } from '../../data/specialties';
+import { icons } from '../../lib/icons';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  exclude?: string;
+  class?: string;
+}
+const {
+  eyebrow = 'Especialidades',
+  title = 'Marketing para captar clientes en tres industrias',
+  description = 'Conocemos cómo compra el cliente de cada una. Por eso el anuncio, el filtro y el seguimiento llegan hechos a la medida.',
+  exclude,
+  class: className = '',
+} = Astro.props;
+const items = specialties.filter((s) => s.slug !== exclude);
+---
+
+<section class:list={['py-20 sm:py-28', className]} aria-labelledby="specialties-title">
+  <div class="container-x">
+    <SectionHeading id="specialties-title" {eyebrow} {title} {description} />
+    <ul class:list={['mt-12 grid gap-5', items.length > 2 ? 'lg:grid-cols-3' : 'md:grid-cols-2']} role="list">
+      {items.map((s) => (
+        <li class="reveal">
+          <a href={specialtyHref(s)} class="group card-surface card-hover flex h-full flex-col p-7">
+            <span class="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-paper text-text">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[s.icon]} />
+            </span>
+            <h3 class="mt-6 text-xl font-semibold text-text">{s.name}</h3>
+            <p class="mt-1 text-sm font-medium text-muted">{s.audience}</p>
+            <p class="mt-4 leading-relaxed text-muted">{s.card}</p>
+            <span class="mt-auto inline-flex items-center gap-1.5 pt-6 text-[0.95rem] font-medium text-text">
+              Ver especialidad
+              <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,225 @@
+---
+/**
+ * Landing SEO por especialidad: /marketing-<slug>/ (inmobiliario, para-asesores-patrimoniales, para-agencias).
+ * Todo el texto vive en src/data/specialties.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/ui/Button.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import FeatureGrid from '../../components/ui/FeatureGrid.astro';
+import GraphicCard from '../../components/ui/GraphicCard.astro';
+import ProjectCard from '../../components/ui/ProjectCard.astro';
+import TestimonialVideo from '../../components/ui/TestimonialVideo.astro';
+import Faq from '../../components/ui/Faq.astro';
+import AdGraphic from '../../components/graphics/AdGraphic.astro';
+import FunnelGraphic from '../../components/graphics/FunnelGraphic.astro';
+import ChatGraphic from '../../components/graphics/ChatGraphic.astro';
+import ClientsMarquee from '../../components/sections/ClientsMarquee.astro';
+import Specialties from '../../components/sections/Specialties.astro';
+import FinalCta from '../../components/sections/FinalCta.astro';
+import { specialties, specialtyHref, type Specialty } from '../../data/specialties';
+import { getProjects, projectHref } from '../../lib/portfolio';
+import { icons } from '../../lib/icons';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return specialties.map((s) => ({ params: { especialidad: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Specialty };
+
+const url = `${site.url}${specialtyHref(s)}`;
+const all = await getProjects();
+const cases = s.cases.ids.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
+const withVideo = cases.filter((p) => p.data.testimonial);
+const graphics = [AdGraphic, FunnelGraphic, ChatGraphic];
+const leads = ['01 · Primero', '02 · Después', '03 · Al final'];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: s.seo.serviceType,
+    serviceType: s.seo.serviceType,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: ['MX', 'US', 'Latin America'],
+    audience: { '@type': 'BusinessAudience', audienceType: s.audience },
+    url,
+    description: s.seo.description,
+    keywords: s.seo.keywords.join(', '),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: s.name,
+      itemListElement: s.segments.map((seg) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${s.seo.serviceType}: ${seg.title}`, description: seg.text } })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Generación de Leads', item: `${site.url}/generacion-de-leads/` },
+      { '@type': 'ListItem', position: 3, name: s.name, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: s.faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+
+<Base title={s.seo.title} description={s.seo.description} {jsonLd}>
+  <!-- Hero -->
+  <section class="relative bg-paper !pt-16">
+    <div class="container-x grid items-center gap-x-12 gap-y-12 pt-14 pb-16 sm:pt-24 sm:pb-20 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <nav aria-label="Ruta de navegación" class="mb-5 text-sm text-faint">
+          <a href="/generacion-de-leads/" class="transition-colors hover:text-text">Generación de leads</a>
+          <span class="mx-1.5" aria-hidden="true">/</span>
+          <span class="text-muted">{s.name}</span>
+        </nav>
+        <h1 class="text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl lg:text-[3.4rem]">{s.hero.h1}</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{s.hero.lead}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href={site.bookingUrl} size="lg" icon={false}>Agendar diagnóstico</Button>
+          <Button href="#metodo" variant="secondary" size="lg">Ver cómo funciona</Button>
+        </div>
+        <p class="mt-4 text-sm text-faint">30 minutos, sin costo. Te decimos si tiene sentido trabajar juntos.</p>
+      </div>
+
+      <!-- Para quién: los tres segmentos de la especialidad -->
+      <div class="lg:col-span-5">
+        <div class="card-surface p-3">
+          <p class="flex items-center gap-2 px-3 pt-2 pb-3 text-xs font-medium text-muted">
+            <span class="size-1.5 rounded-full bg-lime-deep" aria-hidden="true"></span>{s.name}
+          </p>
+          <ul class="space-y-2" role="list">
+            {s.segments.map((seg) => (
+              <li class="flex items-start gap-4 rounded-[calc(var(--radius-card)-6px)] border border-line bg-paper p-4">
+                <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white">
+                  <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[seg.icon]} />
+                </span>
+                <span>
+                  <span class="block font-semibold text-text">{seg.title}</span>
+                  <span class="mt-0.5 block text-sm leading-snug text-muted">{seg.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <dl class="mt-3 grid grid-cols-3 gap-3">
+          {s.hero.stats.map(([v, l]) => (
+            <div class="rounded-card border border-line bg-paper px-4 py-3.5">
+              <dd class="text-lg font-semibold tracking-tight text-text sm:text-xl">{v}</dd>
+              <dt class="mt-0.5 text-xs leading-snug text-muted sm:text-sm">{l}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <ClientsMarquee />
+
+  <!-- Problemas -->
+  <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="pains-title">
+    <div class="container-x">
+      <SectionHeading id="pains-title" eyebrow="Lo que te frena hoy" title="El problema no es que falten prospectos, es que no son los correctos" />
+      <ul class="mt-12 grid gap-4 lg:grid-cols-3" role="list">
+        {s.pains.map(({ title, text }, i) => (
+          <li class="reveal card p-6 sm:p-7">
+            <span class="text-sm font-medium text-faint">0{i + 1}</span>
+            <h3 class="mt-2 text-lg font-semibold text-text">{title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Segmentos -->
+  <section class="py-20 sm:py-28" aria-labelledby="segments-title">
+    <div class="container-x">
+      <SectionHeading id="segments-title" eyebrow="Para quién es" title={`${s.seo.serviceType} a la medida de cada negocio`} description="Mismo método, distinto filtro. Lo que preguntamos antes de la cita cambia según lo que vendes." />
+      <ul class="mt-12 grid gap-5 lg:grid-cols-3" role="list">
+        {s.segments.map(({ icon, title, text, points }) => (
+          <li class="reveal card-surface p-7">
+            <span class="inline-flex size-10 items-center justify-center rounded-xl border border-line bg-paper text-text">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[icon]} />
+            </span>
+            <h3 class="mt-5 text-xl font-semibold text-text">{title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{text}</p>
+            <ul class="mt-5 space-y-2.5 border-t border-line pt-5" role="list">
+              {points.map((pt) => (
+                <li class="flex gap-2.5 text-[0.95rem] text-text">
+                  <svg class="mt-1 size-4 shrink-0 text-lime-deep" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10 3.5 3.5L15 7"/></svg>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Método -->
+  <section id="metodo" class="ink-glow py-20 text-white sm:py-28" aria-labelledby="method-title">
+    <div class="container-x">
+      <SectionHeading id="method-title" eyebrow="Método" title="Tres pasos entre el anuncio y la cita" tone="dark" />
+      <ol class="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3" role="list">
+        {s.steps.map(({ title, text }, i) => {
+          const Graphic = graphics[i];
+          return (
+            <GraphicCard {title} description={text} eyebrow={leads[i]} tone="dark">
+              <Graphic />
+            </GraphicCard>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section class="py-20 sm:py-28" aria-labelledby="includes-title">
+    <div class="container-x">
+      <SectionHeading id="includes-title" eyebrow="Qué incluye" title="Todo lo que necesitas para captar clientes, en un solo equipo" />
+      <div class="mt-12"><FeatureGrid items={s.includes.map((it) => ({ ...it, icon: icons[it.icon] }))} cols={4} /></div>
+      <div class="mt-10 flex justify-center"><Button href={site.bookingUrl} icon={false}>Agendar diagnóstico</Button></div>
+    </div>
+  </section>
+
+  <!-- Casos -->
+  {cases.length > 0 && (
+    <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="cases-title">
+      <div class="container-x">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading id="cases-title" eyebrow={s.cases.eyebrow} title={s.cases.title} description={s.cases.description} />
+          <Button href="/portafolio/" variant="secondary" class="shrink-0 self-start">Ver portafolio completo</Button>
+        </div>
+        <ul class:list={['mt-12 grid gap-x-6 gap-y-10', cases.length > 1 ? 'sm:grid-cols-2 lg:grid-cols-3' : 'max-w-xl']} role="list">
+          {cases.map((p) => <li class="reveal"><ProjectCard project={p} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {withVideo.length > 0 && (
+    <section class="py-20 sm:py-28" aria-labelledby="voices-title">
+      <div class="container-x">
+        <SectionHeading id="voices-title" eyebrow="En sus palabras" title="Lo que dicen quienes ya trabajan con nosotros" />
+        <div class="mt-12 space-y-16">
+          {withVideo.map((p) => <div class="reveal"><TestimonialVideo {...p.data.testimonial!} href={projectHref(p)} /></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Faq items={s.faqs} title={`Preguntas sobre ${s.seo.serviceType.charAt(0).toLowerCase()}${s.seo.serviceType.slice(1)}`} />
+
+  <Specialties exclude={s.slug} eyebrow="Otras especialidades" title="También captamos clientes para" description="" class="border-t border-line" />
+
+  <FinalCta />
+</Base>
