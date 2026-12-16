@@ -17,6 +17,10 @@ export const site = {
   /** Funnel «WhatsApp con filtro» (burbuja flotante) y número de respaldo si el script no carga. */
   whatsappFunnel: 'neopoint-whatsapp',
   whatsapp: '524611157374',
+  /** Teléfono público (mismo número de WhatsApp). Trabajamos remoto: no se publica dirección. */
+  phone: '+52 461 115 7374',
+  /** Ciudad base y zonas que atendemos (datos para Google, sin dirección física) */
+  baseCity: { name: 'Celaya', region: 'Guanajuato' },
   foundingYear: 2021,
   /**
    * Resumen del perfil de Google que se muestra junto a las reseñas.

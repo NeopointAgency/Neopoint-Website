@@ -38,8 +38,16 @@ const organization = {
   logo: `${site.url}/favicon.png`,
   description: site.description,
   foundingDate: String(site.foundingYear),
-  areaServed: ['MX', 'US', 'Latin America'],
-  address: { '@type': 'PostalAddress', addressCountry: 'MX' },
+  telephone: site.phone,
+  email: site.contactEmail,
+  areaServed: [
+    { '@type': 'City', name: 'Celaya' },
+    { '@type': 'City', name: 'Querétaro' },
+    { '@type': 'Country', name: 'México' },
+    { '@type': 'Country', name: 'Estados Unidos' },
+  ],
+  address: { '@type': 'PostalAddress', addressLocality: site.baseCity.name, addressRegion: site.baseCity.region, addressCountry: 'MX' },
+  contactPoint: { '@type': 'ContactPoint', telephone: site.phone, contactType: 'sales', areaServed: ['MX', 'US'], availableLanguage: ['es', 'en'] },
   sameAs: Object.values(site.social).filter(Boolean),
 };
 const website = {

@@ -6,6 +6,8 @@ import ProjectCard from '../ui/ProjectCard.astro';
 import TestimonialVideo from '../ui/TestimonialVideo.astro';
 import { projectHref, type Project } from '../../lib/portfolio';
 import { site } from '../../data/site';
+import { cities } from '../../data/cities';
+import { specialties, specialtyHref } from '../../data/specialties';
 
 interface Props { project: Project; prev?: Project; next?: Project; related: Project[] }
 const { project, prev, next, related } = Astro.props;
@@ -21,6 +23,14 @@ const lead = tagline ?? firstSentence;
 const restParagraphs = !tagline && rest ? rest.split(/\n\s*\n/) : null;
 const domain = url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const notes = results.filter((r) => r.note);
+// Enlaces internos: la página local de su ciudad y la landing de su especialidad
+const city = cities.find((c) => c.match.test(sector));
+const specialty = specialties.find((s) => s.cases.ids.includes(project.id));
+const relatedLinks = [
+  city && { label: category === 'funnel' ? `Publicidad en ${city.name}` : `Diseño web en ${city.name}`, href: category === 'funnel' ? `/publicidad-digital-${city.slug}/` : `/paginas-web-${city.slug}/` },
+  city && { label: `Marketing digital en ${city.name}`, href: `/agencia-marketing-digital-${city.slug}/` },
+  specialty && { label: `Especialidad: ${specialty.name}`, href: specialtyHref(specialty) },
+].filter((l): l is { label: string; href: string } => Boolean(l));
 ---
 
 <article>
@@ -140,6 +150,13 @@ const notes = results.filter((r) => r.note);
               <div class="flex justify-between gap-4 py-3"><dt class="text-muted">Sitio</dt><dd class="truncate font-medium text-text"><a href={url} target="_blank" rel="noopener" class="hover:text-muted">{url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></dd></div>
             )}
           </dl>
+          {relatedLinks.length > 0 && (
+            <ul class="mt-6 space-y-2 border-t border-line pt-6" role="list" aria-label="Relacionado">
+              {relatedLinks.map(({ label, href }) => (
+                <li><a href={href} class="group inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-text hover:text-muted">{label}<svg class="size-4 transition-transform group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+              ))}
+            </ul>
+          )}
         </div>
       </aside>
     </div>
