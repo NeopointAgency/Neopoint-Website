@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://neopoint.mx/sitemap-index.xml
+Sitemap: https://www.neopoint.mx/sitemap-index.xml
