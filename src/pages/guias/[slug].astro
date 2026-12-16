@@ -1,0 +1,117 @@
+---
+/** Guía: artículo informativo con CTA a la página comercial relacionada. Contenido en src/content/guias/. */
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Button from '../../components/ui/Button.astro';
+import Faq from '../../components/ui/Faq.astro';
+import FinalCta from '../../components/sections/FinalCta.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const guias = (await getCollection('guias')).sort((a, b) => a.data.order - b.data.order);
+  return guias.map((g) => ({ params: { slug: g.id }, props: { guia: g, others: guias.filter((o) => o.id !== g.id) } }));
+}
+const { guia, others } = Astro.props;
+const { title, description, h1, excerpt, published, updated, service, faqs } = guia.data;
+const { Content, headings } = await render(guia);
+const toc = headings.filter((h) => h.depth === 2);
+const words = (guia.body ?? '').split(/\s+/).length;
+const minutes = Math.max(3, Math.round(words / 220));
+const fmt = (d: Date) => d.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const url = `${site.url}/guias/${guia.id}/`;
+const related = others.slice(0, 3);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: h1,
+    description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: published.toISOString(),
+    dateModified: (updated ?? published).toISOString(),
+    inLanguage: site.lang,
+    image: `${site.url}/og-neopoint.png`,
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guías', item: `${site.url}/guias/` },
+      { '@type': 'ListItem', position: 3, name: h1, item: url },
+    ],
+  },
+  ...(faqs.length
+    ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]
+    : []),
+];
+---
+
+<Base title={`${title} | Neopoint`} {description} {jsonLd}>
+  <article>
+    <header class="bg-paper !pt-16">
+      <div class="container-x pt-14 pb-10 sm:pt-20 sm:pb-14">
+        <nav aria-label="Ruta de navegación" class="text-sm text-faint">
+          <a href="/" class="hover:text-text">Inicio</a><span class="mx-1.5" aria-hidden="true">/</span><a href="/guias/" class="hover:text-text">Guías</a>
+        </nav>
+        <h1 class="mt-5 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[3.25rem]">{h1}</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{excerpt}</p>
+        <p class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-faint">
+          <span>Por el equipo de Neopoint</span><span aria-hidden="true">·</span>
+          <time datetime={(updated ?? published).toISOString()}>{updated ? `Actualizada el ${fmt(updated)}` : fmt(published)}</time><span aria-hidden="true">·</span>
+          <span>{minutes} min de lectura</span>
+        </p>
+      </div>
+    </header>
+
+    <div class="container-x grid gap-12 border-t border-line pt-12 pb-20 sm:pb-28 lg:grid-cols-12">
+      <div class="prose-guide min-w-0 lg:col-span-8">
+        <Content />
+      </div>
+
+      <aside class="lg:col-span-4">
+        <div class="space-y-5 lg:sticky lg:top-24">
+          {toc.length > 2 && (
+            <nav class="card-surface p-6" aria-label="Contenido de la guía">
+              <p class="text-sm font-medium text-muted">En esta guía</p>
+              <ol class="mt-3 space-y-2 text-[0.95rem]">
+                {toc.map((h) => <li><a href={`#${h.slug}`} class="text-text hover:text-muted">{h.text}</a></li>)}
+              </ol>
+            </nav>
+          )}
+          <div class="ink-glow rounded-card p-6 text-white sm:p-7">
+            <p class="text-sm font-medium text-white/50">{service.label}</p>
+            <p class="mt-2 text-lg font-semibold leading-snug">{service.pitch}</p>
+            <div class="mt-5 flex flex-col gap-2.5">
+              <Button href={site.bookingUrl} variant="inverse" icon={false}>Agendar diagnóstico</Button>
+              <Button href={service.href} variant="ghost" class="text-white/70 hover:text-white">Ver {service.label.toLowerCase()}</Button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {faqs.length > 0 && <Faq items={faqs} title="Preguntas frecuentes" />}
+
+  <section class="border-t border-line bg-paper-soft py-16 sm:py-20" aria-labelledby="more-guides">
+    <div class="container-x">
+      <div class="flex items-end justify-between gap-6">
+        <h2 id="more-guides" class="text-2xl font-semibold text-text sm:text-3xl">Más guías</h2>
+        <a href="/guias/" class="text-sm font-medium text-muted hover:text-text">Ver todas</a>
+      </div>
+      <ul class="mt-8 grid gap-5 md:grid-cols-3" role="list">
+        {related.map((g) => (
+          <li><a href={`/guias/${g.id}/`} class="card card-hover flex h-full flex-col p-6"><span class="text-lg font-semibold leading-snug text-text">{g.data.h1}</span><span class="mt-2 text-muted">{g.data.excerpt}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>

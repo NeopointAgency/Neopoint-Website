@@ -440,6 +440,22 @@ const jsonLd = [
     </div>
   </section>
 
+  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="niches-title">
+    <div class="container-x">
+      <SectionHeading id="niches-title" eyebrow="Por giro" title="Páginas web para tu tipo de negocio" />
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        {[
+          ['Tiendas en línea', 'Catálogo, pagos y envíos para vender desde el celular.', '/tiendas-en-linea/'],
+          ['Páginas web para inmobiliarias', 'Catálogo con filtros y agenda de visitas.', '/paginas-web-para-inmobiliarias/'],
+          ['Páginas web para abogados', 'Una página por área de práctica y consulta agendada.', '/paginas-web-para-abogados/'],
+          ['¿Cuánto cuesta una página web?', 'Guía con rangos de precio en México y qué incluye cada uno.', '/guias/cuanto-cuesta-una-pagina-web-en-mexico/'],
+        ].map(([t, d, href]) => (
+          <li><a href={href} class="card card-hover flex h-full flex-col p-6"><span class="text-lg font-semibold text-text">{t}</span><span class="mt-2 text-muted">{d}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <Faq items={faqs} title="Preguntas que seguro tienes" />
 
   <!-- Siguiente paso -->

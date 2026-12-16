@@ -1,0 +1,174 @@
+---
+/**
+ * Página nacional «servicio + giro» (tiendas en línea, páginas web para abogados, marketing para arquitectos…).
+ * El contenido vive en src/data/niches.ts.
+ */
+import Base from '../../layouts/Base.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import TestimonialVideo from '../ui/TestimonialVideo.astro';
+import Faq from '../ui/Faq.astro';
+import ClientsMarquee from './ClientsMarquee.astro';
+import HowWeWork from './HowWeWork.astro';
+import FinalCta from './FinalCta.astro';
+import type { Niche } from '../../data/niches';
+import { getProjects, projectHref } from '../../lib/portfolio';
+import { icons } from '../../lib/icons';
+import { site } from '../../data/site';
+
+interface Props { niche: Niche }
+const { niche: n } = Astro.props;
+const url = `${site.url}${n.path}`;
+
+const all = await getProjects();
+const cases = n.cases.ids.map((id) => all.find((p) => p.id === id)).filter((p) => p !== undefined);
+const withVideo = cases.filter((p) => p.data.testimonial).slice(0, 1);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: n.seo.serviceName,
+    serviceType: n.seo.serviceName,
+    url,
+    description: n.seo.description,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: [{ '@type': 'Country', name: 'México' }, { '@type': 'Country', name: 'Estados Unidos' }],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: n.parent.label, item: `${site.url}${n.parent.href}` },
+      { '@type': 'ListItem', position: 3, name: n.hero.eyebrow, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: n.faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+
+<Base title={n.seo.title} description={n.seo.description} {jsonLd}>
+  <section class="bg-paper !pt-16">
+    <div class="container-x pt-14 pb-12 sm:pt-24 sm:pb-16">
+      <div class="max-w-3xl">
+        <nav aria-label="Ruta de navegación" class="text-sm text-faint">
+          <a href={n.parent.href} class="transition-colors hover:text-text">{n.parent.label}</a>
+          <span class="mx-1.5" aria-hidden="true">/</span>
+          <span class="text-muted">{n.hero.eyebrow}</span>
+        </nav>
+        <h1 class="mt-5 text-4xl font-semibold leading-[1.06] tracking-[-0.025em] sm:text-5xl lg:text-[3.5rem]">{n.hero.h1}</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">{n.hero.lead}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href={site.bookingUrl} size="lg" icon={false}>Agendar diagnóstico</Button>
+          <Button href="#como" variant="secondary" size="lg">Ver cómo funciona</Button>
+        </div>
+        <p class="mt-4 text-sm text-faint">30 minutos por videollamada, sin costo. Te decimos si tiene sentido trabajar juntos.</p>
+      </div>
+      <dl class="mt-12 grid gap-3 sm:grid-cols-3">
+        {n.hero.promises.map(([value, label]) => (
+          <div class="card-surface flex items-baseline gap-3 px-5 py-4">
+            <dd class="text-2xl font-semibold tracking-tight text-text">{value}</dd>
+            <dt class="text-sm text-muted">{label}</dt>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <ClientsMarquee />
+
+  <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="pains-title">
+    <div class="container-x">
+      <SectionHeading id="pains-title" eyebrow={n.pains.eyebrow} title={n.pains.title} />
+      <ul class="mt-12 grid gap-4 lg:grid-cols-3" role="list">
+        {n.pains.items.map(({ title, text }, i) => (
+          <li class="reveal card p-6 sm:p-7">
+            <span class="text-sm font-medium text-faint">0{i + 1}</span>
+            <h3 class="mt-2 text-lg font-semibold text-text">{title}</h3>
+            <p class="mt-2 leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="como" class="ink-glow py-20 text-white sm:py-28" aria-labelledby="offer-title">
+    <div class="container-x">
+      <SectionHeading id="offer-title" eyebrow={n.offer.eyebrow} title={n.offer.title} description={n.offer.description} tone="dark" />
+      <ul class:list={['mt-12 grid gap-4 sm:grid-cols-2', n.offer.items.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3']} role="list">
+        {n.offer.items.map(({ icon, title, text }) => (
+          <li class="reveal card-ink p-6 sm:p-7">
+            <span class="inline-flex size-10 items-center justify-center rounded-xl border border-ink-line text-white">
+              <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[icon]} />
+            </span>
+            <h3 class="mt-5 text-lg font-semibold">{title}</h3>
+            <p class="mt-2 leading-relaxed text-white/60">{text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10"><Button href={site.bookingUrl} variant="inverse" icon={false}>Agendar diagnóstico</Button></div>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="py-20 sm:py-28" aria-labelledby="cases-title">
+      <div class="container-x">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading id="cases-title" eyebrow={n.cases.eyebrow} title={n.cases.title} description={n.cases.description} />
+          <Button href="/portafolio/" variant="secondary" class="shrink-0 self-start">Ver portafolio completo</Button>
+        </div>
+        <ul class:list={['mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2', cases.length !== 2 && cases.length !== 4 && 'lg:grid-cols-3']} role="list">
+          {cases.map((p) => <li class="reveal"><ProjectCard project={p} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {withVideo.length > 0 && (
+    <section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="voices-title">
+      <div class="container-x">
+        <SectionHeading id="voices-title" eyebrow="En sus palabras" title="Lo que dicen quienes ya trabajan con nosotros" />
+        <div class="mt-12">
+          {withVideo.map((p) => <div class="reveal"><TestimonialVideo {...p.data.testimonial!} href={projectHref(p)} /></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <HowWeWork />
+  <Faq items={n.faqs} title={`Preguntas sobre ${n.seo.serviceName.charAt(0).toLowerCase()}${n.seo.serviceName.slice(1)}`} />
+
+  <section class="border-t border-line py-16 sm:py-20" aria-labelledby="related-title">
+    <div class="container-x grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <h2 id="related-title" class="text-2xl font-semibold text-text">También te puede servir</h2>
+        <ul class="mt-6 flex flex-wrap gap-3" role="list">
+          {n.related.map(({ label, href }) => (
+            <li>
+              <a href={href} class="card-surface card-hover inline-flex items-center gap-2 px-4 py-2.5 text-[0.95rem] font-medium text-text">
+                {label}
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {n.guide && (
+        <a href={n.guide.href} class="card card-hover flex flex-col justify-center p-6 lg:col-span-5">
+          <span class="text-sm font-medium text-muted">Guía</span>
+          <span class="mt-1 text-lg font-semibold text-text">{n.guide.label}</span>
+          <span class="mt-3 text-sm font-medium text-text">Leer guía →</span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>

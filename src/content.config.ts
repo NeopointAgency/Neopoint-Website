@@ -33,4 +33,25 @@ const portfolio = defineCollection({
     }),
 });
 
-export const collections = { portfolio };
+/** Guías (/guias/<slug>/): contenido informativo que alimenta las páginas comerciales. */
+const guias = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guias' }),
+  schema: z.object({
+    /** Título SEO (sin «| Neopoint», se agrega solo). Máx. ~55 caracteres. */
+    title: z.string(),
+    /** Meta descripción, 140–160 caracteres */
+    description: z.string(),
+    /** Título visible (H1) */
+    h1: z.string(),
+    /** Resumen corto para la tarjeta y el encabezado */
+    excerpt: z.string(),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    /** Página comercial a la que empuja la guía (CTA lateral) */
+    service: z.object({ label: z.string(), href: z.string(), pitch: z.string() }),
+    order: z.number().default(0),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  }),
+});
+
+export const collections = { portfolio, guias };

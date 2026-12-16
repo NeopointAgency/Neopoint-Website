@@ -24,6 +24,8 @@ export type Specialty = {
   includes: { icon: IconName; title: string; description: string }[];
   /** Proyectos del portafolio que se muestran como casos (ids de la colección) */
   cases: { ids: string[]; eyebrow: string; title: string; description: string };
+  /** Páginas y guías más específicas de la especialidad (enlazado interno) */
+  children: { label: string; href: string }[];
   faqs: { q: string; a: string }[];
 };
 
@@ -88,6 +90,14 @@ export const specialties: Specialty[] = [
       { icon: 'target', title: 'Campañas en Meta y Google', description: 'Donde tu comprador busca casa, terreno o quién le diseñe. Segmentadas por zona y nivel de ingreso.' },
       { icon: 'funnel', title: 'Embudo con filtro', description: 'Preguntas cortas que separan al comprador del curioso y agendan en tu calendario.' },
       { icon: 'chart', title: 'Panel de resultados', description: 'Prospectos, citas y costo por cita a la vista. Sin métricas de vanidad.' },
+    ],
+    children: [
+      { label: 'Marketing para desarrolladores inmobiliarios', href: '/marketing-para-desarrolladores-inmobiliarios/' },
+      { label: 'Marketing para arquitectos e interioristas', href: '/marketing-para-arquitectos/' },
+      { label: 'Páginas web para inmobiliarias', href: '/paginas-web-para-inmobiliarias/' },
+      { label: 'Marketing inmobiliario en Querétaro', href: '/marketing-inmobiliario-queretaro/' },
+      { label: 'Guía: ¿cuánto cuesta un lead inmobiliario?', href: '/guias/cuanto-cuesta-un-lead-inmobiliario/' },
+      { label: 'Guía: Facebook Ads para inmobiliarias', href: '/guias/facebook-ads-para-inmobiliarias/' },
     ],
     cases: {
       ids: ['morado-bienes-raices', 'invierte-terrenos', 'ciasa'],
@@ -158,6 +168,13 @@ export const specialties: Specialty[] = [
       { icon: 'layers', title: 'Sitio para tu marca o despacho', description: 'Formal, claro y pensado para generar confianza: quién eres, qué resuelves y cómo empezar.' },
       { icon: 'chart', title: 'Panel con costo por cita', description: 'Cuántos prospectos entran, cuántos agendan y cuánto te cuesta cada cita.' },
     ],
+    children: [
+      { label: 'Marketing para agentes de seguros', href: '/marketing-para-agentes-de-seguros/' },
+      { label: 'Prospectos para planes de retiro', href: '/prospectos-para-planes-de-retiro/' },
+      { label: 'Marketing para abogados', href: '/marketing-para-abogados/' },
+      { label: 'Páginas web para abogados', href: '/paginas-web-para-abogados/' },
+      { label: 'Guía: cómo conseguir prospectos de seguros', href: '/guias/como-conseguir-prospectos-de-seguros/' },
+    ],
     cases: {
       ids: ['inver-life', 'worthy-seguros', 'milan-y-silva-abogados'],
       eyebrow: 'Casos de asesoría patrimonial',
@@ -226,6 +243,11 @@ export const specialties: Specialty[] = [
       { icon: 'target', title: 'Campañas en Meta y Google', description: 'Frente a dueños de negocio del giro y el tamaño que mejor atiendes.' },
       { icon: 'funnel', title: 'Embudo y agenda', description: 'Página, filtro y calendario. Solo agendan los que cumplen tu perfil de cliente.' },
       { icon: 'chart', title: 'Panel con costo por llamada', description: 'Sabes cuánto te cuesta cada llamada de venta y cada cliente nuevo.' },
+    ],
+    children: [
+      { label: 'Guía: cómo conseguir clientes para tu agencia', href: '/guias/como-conseguir-clientes-para-agencia-de-marketing/' },
+      { label: 'Guía: qué es un embudo de ventas', href: '/guias/que-es-un-embudo-de-ventas/' },
+      { label: 'Generación de leads', href: '/generacion-de-leads/' },
     ],
     cases: {
       ids: ['neored'],
