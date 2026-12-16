@@ -5,7 +5,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://neopoint.mx',
+  // Dominio principal en Vercel: neopoint.mx redirige (308) a www
+  site: 'https://www.neopoint.mx',
   // Mantiene las URLs de WordPress (/diseno-web/, /portafolio/jf/, …)
   trailingSlash: 'always',
   // URLs viejas de WP sin equivalente. En estático Astro genera páginas con
