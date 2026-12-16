@@ -19,6 +19,7 @@ export const footerNav = {
   empresa: [
     { label: 'Portafolio', href: '/portafolio/' },
     { label: 'Nosotros', href: '/nosotros/' },
+    { label: 'Guías', href: '/guias/' },
     { label: 'Agendar diagnóstico', href: site.bookingUrl },
   ],
   legal: [{ label: 'Política de privacidad', href: '/politica-privacidad/' }],
