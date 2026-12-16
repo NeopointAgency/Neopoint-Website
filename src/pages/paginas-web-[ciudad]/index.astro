@@ -13,6 +13,7 @@ import FinalCta from '../../components/sections/FinalCta.astro';
 import { getProjects, getFeaturedProjects, projectHref } from '../../lib/portfolio';
 import { cities } from '../../data/cities';
 import { site } from '../../data/site';
+import { cityLinks } from '../../data/local';
 
 export function getStaticPaths() {
   return cities.map((c) => ({ params: { ciudad: c.slug }, props: { city: c } }));
@@ -26,6 +27,7 @@ const all = await getProjects();
 const localProjects = all.filter((p) => city.match.test(p.data.sector) || city.match.test(p.body ?? ''));
 const shown = localProjects.length >= 3 ? localProjects : [...localProjects, ...(await getFeaturedProjects(6)).filter((p) => !localProjects.includes(p))].slice(0, 6);
 const withVideo = all.filter((p) => p.data.testimonial);
+const related = cityLinks(city.slug).filter((l) => !l.href.startsWith('/paginas-web-'));
 
 const promises = [
   { value: '10 días', label: 'y tu primera página ya está en línea' },
@@ -40,8 +42,9 @@ const local = [
 ];
 
 const faqs = [
-  { q: `¿Cuánto cuesta el diseño de una página web en ${city.name}?`, a: 'Depende del alcance: páginas, catálogo, agendado, zonas. En 30 minutos de diagnóstico te damos una propuesta clara con todo lo que incluye.' },
+  { q: `¿Cuánto cuesta el diseño de una página web en ${city.name}?`, a: 'Los proyectos arrancan desde $18,000 MXN, en dos pagos. El total depende del alcance: páginas, catálogo, agendado, zonas. En 30 minutos de diagnóstico te damos una propuesta clara con todo lo que incluye.' },
   { q: `¿En cuánto tiempo tengo mi sitio web en ${city.name}?`, a: 'En 10 días ya está en línea lo primero que necesitas para vender: la página o la función más importante. El sitio completo depende de qué tan grande sea.' },
+  { q: `¿Atienden en persona en ${city.name}?`, a: 'Trabajamos de forma remota: reuniones por videollamada y avances por WhatsApp. Somos de Celaya, así que si el proyecto lo pide, nos vemos en persona.' },
   { q: '¿Aparece en Google?', a: 'Sale construido para Google desde el día uno. Bajíopack, en Celaya, apareció en primer lugar para sus productos en los primeros días.' },
   { q: `¿Atienden negocios fuera de ${city.name}?`, a: 'Sí. Trabajamos en todo México, LATAM y Estados Unidos. Nuestra base está en Celaya, Guanajuato.' },
 ];
@@ -49,14 +52,15 @@ const faqs = [
 const jsonLd = [
   {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'ProfessionalService',
     '@id': `${site.url}/paginas-web-${city.slug}/#local`,
     name: `${site.name} · Diseño web en ${city.name}`,
     url: `${site.url}/paginas-web-${city.slug}/`,
     image: `${site.url}/og-neopoint.png`,
+    telephone: site.phone,
     description,
-    address: { '@type': 'PostalAddress', addressLocality: 'Celaya', addressRegion: 'Guanajuato', addressCountry: 'MX' },
-    areaServed: [{ '@type': 'City', name: city.name }, { '@type': 'State', name: city.state }],
+    address: { '@type': 'PostalAddress', addressLocality: site.baseCity.name, addressRegion: site.baseCity.region, addressCountry: 'MX' },
+    areaServed: [{ '@type': 'City', name: city.name }, { '@type': 'State', name: city.state }, ...city.zones.filter((z) => !z.startsWith(city.name)).map((z) => ({ '@type': 'Place', name: `${z}, ${city.state}` }))],
     parentOrganization: { '@id': `${site.url}/#organization` },
     makesOffer: ['Diseño web', 'Desarrollo web', 'Páginas web', 'Sitios web'].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${n} en ${city.name}`, areaServed: `${city.name}, ${city.state}` } })),
   },
@@ -129,6 +133,27 @@ const jsonLd = [
       </div>
     </section>
   )}
+
+  <section class="py-20 sm:py-28" aria-labelledby="zones-title">
+    <div class="container-x grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <SectionHeading id="zones-title" eyebrow="Zona que atendemos" title={`Páginas web para negocios de ${city.name} y alrededores`} description={city.near} />
+      </div>
+      <div class="space-y-5 lg:col-span-7">
+        <ul class="reveal flex flex-wrap gap-2" role="list">
+          {city.zones.map((z) => <li class="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-text">{z}</li>)}
+        </ul>
+        <div class="reveal card-surface p-6 sm:p-7">
+          <h3 class="text-sm font-medium text-muted">Más servicios en {city.name}</h3>
+          <ul class="mt-4 flex flex-wrap gap-3" role="list">
+            {related.map(({ label, href }) => (
+              <li><a href={href} class="inline-flex items-center gap-1.5 rounded-btn border border-line bg-paper px-3.5 py-2 text-[0.95rem] font-medium text-text transition-colors hover:border-line-strong">{label} en {city.name}<svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <Faq items={faqs} title={`Preguntas sobre diseño y desarrollo web en ${city.name}`} />
   <FinalCta />

@@ -1,0 +1,10 @@
+---
+import LocalLanding from '../../components/sections/LocalLanding.astro';
+import { localPages } from '../../data/local';
+
+export function getStaticPaths() {
+  return localPages.filter((p) => p.service === 'seo').map((page) => ({ params: { ciudad: page.city }, props: { page } }));
+}
+---
+
+<LocalLanding page={Astro.props.page} />
