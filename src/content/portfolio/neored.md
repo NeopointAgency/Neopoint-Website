@@ -2,6 +2,7 @@
 title: "NeoRed"
 category: funnel
 sector: "Generación de leads · Software B2B"
+industry: servicios
 order: 0.9
 featured: false
 logo: "../../assets/portfolio/neored/logo.png"

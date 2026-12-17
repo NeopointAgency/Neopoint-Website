@@ -2,6 +2,7 @@
 title: "Fragui"
 category: website
 sector: "Sitio web · Distribución ferretera"
+industry: industria
 order: 7
 featured: false
 url: "https://fragui.mx/"

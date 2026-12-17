@@ -2,6 +2,7 @@
 title: "SCCL"
 category: website
 sector: "Sitio web · Consultoría y logística"
+industry: industria
 order: 14
 featured: false
 url: "https://scclmexgroup.mx/"

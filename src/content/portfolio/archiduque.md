@@ -2,6 +2,7 @@
 title: "Archiduque Tequila"
 category: website
 sector: "E-commerce · Tequila (Jalisco)"
+industry: consumo
 order: 0.6
 featured: true
 preview: desktop

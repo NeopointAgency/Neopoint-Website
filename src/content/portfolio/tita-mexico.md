@@ -2,6 +2,7 @@
 title: "Tita México"
 category: website
 sector: "E-commerce · Marca personal"
+industry: consumo
 order: 10
 featured: false
 cover: "../../assets/portfolio/tita-mexico/1.webp"

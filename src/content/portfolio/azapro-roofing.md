@@ -2,6 +2,7 @@
 title: "AZAPRO Roofing"
 category: website
 sector: "Sitio web · Techos (Seattle, EE. UU.)"
+industry: inmobiliario
 order: 0.2
 featured: true
 preview: desktop

@@ -2,6 +2,7 @@
 title: "Inver.life"
 category: funnel
 sector: "Funnel de citas · Planes de retiro"
+industry: seguros
 order: 0.7
 featured: false
 logo: "../../assets/portfolio/inver-life/logo.png"

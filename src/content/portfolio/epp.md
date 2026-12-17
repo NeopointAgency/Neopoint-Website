@@ -2,6 +2,7 @@
 title: "EPP"
 category: website
 sector: "E-commerce · Equipo de protección"
+industry: industria
 order: 4
 featured: true
 url: "https://eppdelcentro.com.mx/"

@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { industryIds } from './data/industries';
 
 const portfolio = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
@@ -8,6 +9,8 @@ const portfolio = defineCollection({
       title: z.string(),
       category: z.enum(['website', 'funnel']),
       sector: z.string(),
+      /** Industria del cliente: agrupa el proyecto en su sección de /portafolio/ (ver src/data/industries.ts). */
+      industry: z.enum(industryIds),
       order: z.number(),
       featured: z.boolean().default(false),
       /** mockup = foto de laptop (proyectos anteriores); desktop = captura real con marco de navegador; mobile = captura de celular con marco de teléfono */

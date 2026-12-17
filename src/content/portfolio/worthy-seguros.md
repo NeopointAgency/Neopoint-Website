@@ -2,6 +2,7 @@
 title: "Worthy Seguros"
 category: funnel
 sector: "Funnel de citas · Seguros y retiro"
+industry: seguros
 order: 0.8
 featured: false
 logo: "../../assets/portfolio/worthy-seguros/logo.jpg"

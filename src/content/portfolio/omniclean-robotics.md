@@ -2,6 +2,7 @@
 title: "OmniClean Robotics"
 category: website
 sector: "Sitio web · Robots de limpieza"
+industry: industria
 order: 0.4
 featured: true
 preview: desktop

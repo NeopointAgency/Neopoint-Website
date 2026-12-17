@@ -3,12 +3,15 @@
  * Showcase de portafolio: lista de proyectos a la izquierda y un monitor fijo
  * a la derecha cuya pantalla cambia según el proyecto activo (por scroll u hover).
  * En móvil el monitor queda fijo arriba y la lista corre debajo.
+ * La lista se divide en secciones por industria (src/data/industries.ts).
  */
 import Monitor from '../ui/Monitor.astro';
-import { projectHref, type Project } from '../../lib/portfolio';
+import { groupByIndustry, projectHref, type Project } from '../../lib/portfolio';
 
 interface Props { projects: Project[] }
-const { projects } = Astro.props;
+const groups = groupByIndustry(Astro.props.projects);
+// Mismo orden que la lista para que la primera pantalla del monitor sea el primer proyecto.
+const projects = groups.flatMap((g) => g.projects);
 const counts = {
   all: projects.length,
   website: projects.filter((p) => p.data.category === 'website').length,
@@ -43,20 +46,30 @@ const counts = {
           <button type="button" class="filter-btn" data-filter="funnel" aria-pressed="false">Funnels <span class="text-faint">{counts.funnel}</span></button>
         </div>
 
-        <ol class="relative mt-6 lg:mt-8" role="list" data-list>
+        <div class="relative mt-6 lg:mt-8" data-list>
           <div class="pointer-events-none absolute left-0 top-0 w-full rounded-card border border-line-strong bg-surface opacity-0 transition-[transform,height,opacity] duration-500 ease-(--ease-out-expo) motion-reduce:transition-none" data-highlight aria-hidden="true"></div>
-          {projects.map((p, i) => (
-            <li data-item={p.id} data-category={p.data.category} {...(i === 0 ? { 'data-active': '' } : {})} class="relative">
-              <a
-                href={projectHref(p)}
-                class="group flex items-center justify-between gap-6 rounded-card px-6 py-5 text-[1.25rem] font-medium text-faint transition-colors duration-500 sm:px-7 sm:py-6 sm:text-[1.375rem] [li[data-active]_&]:text-text [li[data-near]_&]:text-muted"
-              >
-                <span class="truncate">{p.data.title}</span>
-                <svg class="size-4 shrink-0 opacity-0 transition-opacity duration-300 [li[data-active]_&]:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
-              </a>
-            </li>
+          {groups.map(({ industry, projects: items }, gi) => (
+            <section data-group aria-labelledby={`industria-${industry.id}`} class:list={[gi > 0 && 'mt-8 lg:mt-10']}>
+              <h2 id={`industria-${industry.id}`} class="flex items-baseline justify-between gap-4 border-b border-line px-6 pb-3 text-sm font-medium text-muted sm:px-7">
+                {industry.label}
+                <span class="tabular-nums text-faint" data-group-count>{items.length}</span>
+              </h2>
+              <ol class="mt-1" role="list">
+                {items.map((p) => (
+                  <li data-item={p.id} data-category={p.data.category} {...(p === projects[0] ? { 'data-active': '' } : {})} class="relative">
+                    <a
+                      href={projectHref(p)}
+                      class="group flex items-center justify-between gap-6 rounded-card px-6 py-5 text-[1.25rem] font-medium text-faint transition-colors duration-500 sm:px-7 sm:py-6 sm:text-[1.375rem] [li[data-active]_&]:text-text [li[data-near]_&]:text-muted"
+                    >
+                      <span class="truncate">{p.data.title}</span>
+                      <svg class="size-4 shrink-0 opacity-0 transition-opacity duration-300 [li[data-active]_&]:opacity-100" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
           ))}
-        </ol>
+        </div>
         <p class="mt-8 hidden text-muted" data-empty>No hay proyectos en esta categoría todavía.</p>
       </div>
     </div>
@@ -79,6 +92,7 @@ const counts = {
     const displayWrap = root.querySelector<HTMLElement>('[data-display-wrap]')!;
     const empty = root.querySelector<HTMLElement>('[data-empty]');
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')];
     // Detecta el layout por el CSS aplicado (en escritorio el contenedor del monitor es static).
     const isDesktop = () => getComputedStyle(displayWrap).position === 'static';
 
@@ -154,6 +168,17 @@ const counts = {
         const f = btn.dataset.filter;
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         items.forEach((li) => { li.hidden = !(f === 'all' || li.dataset.category === f); });
+        // Oculta las industrias que se quedan sin proyectos y actualiza el conteo de cada una.
+        let firstShown = true;
+        groups.forEach((g) => {
+          const n = g.querySelectorAll('[data-item]:not([hidden])').length;
+          g.hidden = n === 0;
+          const count = g.querySelector('[data-group-count]');
+          if (count) count.textContent = String(n);
+          g.classList.toggle('mt-8', n > 0 && !firstShown);
+          g.classList.toggle('lg:mt-10', n > 0 && !firstShown);
+          if (n > 0) firstShown = false;
+        });
         const vis = visible();
         if (empty) empty.hidden = vis.length > 0;
         if (vis[0]) setActive(vis[0], true);

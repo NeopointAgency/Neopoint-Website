@@ -2,6 +2,7 @@
 title: "Brownella Coffee"
 category: website
 sector: "Menú digital · Cafetería"
+industry: consumo
 order: 16
 featured: false
 url: "https://brownella.neopoint.online/"

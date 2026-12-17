@@ -2,6 +2,7 @@
 title: "CIASA"
 category: website
 sector: "Sitio web · Construcción"
+industry: inmobiliario
 order: 13
 featured: false
 url: "https://ciasa.com/"

@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { industries } from '../data/industries';
 
 export type Project = CollectionEntry<'portfolio'>;
 
@@ -15,4 +16,11 @@ export async function getProjects() {
 export async function getFeaturedProjects(limit = 6) {
   const all = await getProjects();
   return all.filter((p) => p.data.featured && p.data.cover).slice(0, limit);
+}
+
+/** Proyectos agrupados por industria, en el orden de src/data/industries.ts (sin grupos vacíos). */
+export function groupByIndustry(projects: Project[]) {
+  return industries
+    .map((industry) => ({ industry, projects: projects.filter((p) => p.data.industry === industry.id) }))
+    .filter((g) => g.projects.length > 0);
 }

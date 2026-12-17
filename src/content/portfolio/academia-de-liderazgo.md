@@ -2,6 +2,7 @@
 title: "Academia de Liderazgo"
 category: website
 sector: "Plataforma de cursos · Educación"
+industry: educacion
 order: 6
 featured: true
 url: "https://liderazgo.mx/"

@@ -2,6 +2,7 @@
 title: "Invierte Terrenos"
 category: funnel
 sector: "Funnel · Inmobiliario (preventa)"
+industry: inmobiliario
 order: 22
 featured: false
 color: "#a4532b"

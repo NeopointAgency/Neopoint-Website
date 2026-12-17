@@ -2,6 +2,7 @@
 title: "Morado Bienes Raíces"
 category: website
 sector: "Sitio web · Inmobiliaria (Celaya)"
+industry: inmobiliario
 order: 0.1
 featured: true
 preview: desktop
