@@ -196,7 +196,7 @@ export const specialties: Specialty[] = [
   },
   {
     slug: 'para-asesores-patrimoniales',
-    name: 'Asesoría Patrimonial',
+    name: 'Asesores Financieros y Patrimoniales',
     audience: 'Seguros, retiro (PPR), inversión y despachos legales',
     card: 'Servicios que se venden con confianza. Citas con personas que ya saben qué buscan y tienen con qué contratarlo.',
     icon: 'shield',
@@ -257,9 +257,9 @@ export const specialties: Specialty[] = [
       { label: 'Guía: cómo conseguir prospectos de seguros', href: '/guias/como-conseguir-prospectos-de-seguros/' },
     ],
     cases: {
-      ids: ['inver-life', 'worthy-seguros', 'milan-y-silva-abogados'],
-      eyebrow: 'Casos de asesoría patrimonial',
-      title: 'Asesores de retiro, seguros y abogados con la agenda llena',
+      ids: ['inver-life', 'worthy-seguros', 'asesores-plan-de-retiro', 'cerp-legal', 'milan-y-silva-abogados'],
+      eyebrow: 'Casos de asesores financieros y patrimoniales',
+      title: 'Asesores de retiro, seguros y despachos legales con la agenda llena',
       description: 'Números reales medidos en el sistema de seguimiento de cada cliente.',
     },
     faqs: [

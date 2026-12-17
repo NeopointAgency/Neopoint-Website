@@ -6,7 +6,7 @@ export const industries = [
   { id: 'inmobiliario', label: 'Inmobiliario y construcción' },
   { id: 'industria', label: 'Industria, logística y transporte' },
   { id: 'consumo', label: 'Marcas y comercio' },
-  { id: 'seguros', label: 'Seguros y finanzas' },
+  { id: 'seguros', label: 'Asesores financieros, seguros y legal' },
   { id: 'salud', label: 'Salud y bienestar' },
   { id: 'educacion', label: 'Educación y cursos' },
   { id: 'servicios', label: 'Servicios profesionales' },
