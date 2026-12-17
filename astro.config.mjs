@@ -30,6 +30,16 @@ export default defineConfig({
       fallbacks: ['system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
       optimizedFallbacks: true,
     },
+    {
+      // Tipografía de AttractLeads: solo la usa su banner (no se precarga)
+      provider: fontProviders.google(),
+      name: 'Fustat',
+      cssVariable: '--font-fustat',
+      weights: ['600 800'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
   ],
   integrations: [
     sitemap({

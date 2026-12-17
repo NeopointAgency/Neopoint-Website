@@ -32,10 +32,16 @@ export const site = {
     count: 16,
     url: '',
   },
+  /** Redes sociales: se muestran en el footer y en la sección de contenido. Las vacías no aparecen. */
   social: {
-    // Agrega aquí las URLs cuando estén disponibles
-    instagram: '',
+    instagram: 'https://www.instagram.com/edortega.v/',
     facebook: '',
     linkedin: '',
+    tiktok: '',
+    youtube: '',
   },
+  /** Cuenta de Instagram que se muestra en la sección de contenido */
+  instagramHandle: '@edortega.v',
+  /** Plataforma propia de seguimiento de prospectos */
+  attractleads: { name: 'AttractLeads', url: 'https://attractleads.io/' },
 } as const;

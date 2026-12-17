@@ -44,15 +44,26 @@ const slots: Record<number, string[]> = {
 };
 ---
 
-<section class:list={['py-20 sm:py-28', className]} aria-labelledby="specialties-title">
+<section class:list={['ink-glow py-20 text-white sm:py-28', className]} aria-labelledby="specialties-title" data-specialties>
   <div class="container-x">
-    <SectionHeading id="specialties-title" {eyebrow} {title} {description} />
-    <ul class:list={['mt-12 grid gap-5 md:grid-cols-2', items.length === 3 && 'lg:grid-cols-3']} role="list">
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading id="specialties-title" {eyebrow} {title} {description} tone="dark" />
+      <div class="flex items-center gap-2" data-controls>
+        <button type="button" class="slider-btn" data-prev aria-label="Especialidad anterior">
+          <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+        </button>
+        <button type="button" class="slider-btn" data-next aria-label="Siguiente especialidad">
+          <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <ul class="track -mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="list" data-track>
       {items.map(({ s, cases, tiles }) => (
-        <li class="reveal">
-          <article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-line bg-surface transition-[border-color,box-shadow] duration-500 hover:border-line-strong hover:shadow-[0_30px_60px_-40px_rgb(0_0_0/0.45)]" style={`--a:${s.accent}`}>
+        <li class="w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-[46%]">
+          <article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-white/10 bg-[#161616] transition-[border-color,box-shadow] duration-500 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_var(--a)]" style={`--a:${s.accent}`}>
             <!-- Escaparate: los proyectos de la industria -->
-            <div class:list={['stage relative isolate overflow-hidden', items.length === 3 ? 'aspect-[4/3]' : 'aspect-[16/10]']} aria-hidden="true">
+            <div class="stage relative isolate aspect-[16/10] overflow-hidden" aria-hidden="true">
               <div class="stage-grid absolute inset-0 -z-10"></div>
               <svg class="absolute -right-6 -top-6 -z-10 size-48 text-[var(--a)] opacity-[0.16]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
 
@@ -99,26 +110,26 @@ const slots: Record<number, string[]> = {
 
             <!-- Texto -->
             <div class="flex flex-1 flex-col p-6 sm:p-7">
-              <h3 class="text-2xl font-semibold tracking-tight text-text">
+              <h3 class="text-2xl font-semibold tracking-tight text-white">
                 <a href={specialtyHref(s)} class="after:absolute after:inset-0 after:z-0">{s.name}</a>
               </h3>
-              <p class="mt-1 text-sm font-medium text-muted">{s.audience}</p>
-              <p class="mt-4 leading-relaxed text-muted">{s.card}</p>
+              <p class="mt-1 text-sm font-medium text-[var(--a)]">{s.audience}</p>
+              <p class="mt-4 leading-relaxed text-white/60">{s.card}</p>
 
               {cases.length > 0 && (
                 <div class="relative z-10 mt-6">
-                  <p class="text-xs font-medium text-faint">Casos</p>
+                  <p class="text-xs font-medium text-white/40">Casos</p>
                   <ul class="mt-2 flex flex-wrap gap-1.5" role="list">
                     {cases.map((p) => (
                       <li>
-                        <a href={projectHref(p)} class="inline-flex rounded-full border border-line bg-paper px-3 py-1 text-sm text-text transition-colors hover:border-line-strong hover:bg-surface-hover">{p.data.title}</a>
+                        <a href={projectHref(p)} class="inline-flex rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-sm text-white/85 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white">{p.data.title}</a>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
 
-              <span class="mt-auto inline-flex items-center gap-1.5 pt-7 text-[0.95rem] font-medium text-text">
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-7 text-[0.95rem] font-medium text-white">
                 Ver especialidad
                 <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
               </span>
@@ -127,10 +138,37 @@ const slots: Record<number, string[]> = {
         </li>
       ))}
     </ul>
+
+    <div class="mt-8 h-0.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+      <div class="h-full w-1/4 origin-left rounded-full bg-white/70 transition-[width,transform] duration-300" data-progress></div>
+    </div>
   </div>
 </section>
 
 <style>
+  /* En pantallas medianas y grandes el slider llega a los bordes de la ventana; las tarjetas se alinean con el contenido */
+  @media (min-width: 640px) {
+    .track {
+      --bleed: calc((100vw - min(100vw, 72rem)) / 2 + 2rem);
+      margin-inline: calc(var(--bleed) * -1);
+      padding-inline: var(--bleed);
+      scroll-padding-inline: var(--bleed);
+    }
+  }
+  .slider-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.08);
+    color: white;
+    transition: background-color 0.3s, opacity 0.3s, border-color 0.3s;
+  }
+  .slider-btn:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.3); }
+  .slider-btn:disabled { opacity: 0.35; cursor: default; }
+
   /* Fondo del escaparate: casi negro con el resplandor del color de la industria */
   .stage {
     container-type: inline-size;
@@ -164,3 +202,32 @@ const slots: Record<number, string[]> = {
   .group:hover .tile-front { transform: rotate(0deg) translateY(-12px); }
   @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
 </style>
+
+<script>
+  // Slider: flechas que avanzan una tarjeta y barra de avance. El desplazamiento es nativo (scroll-snap).
+  document.querySelectorAll<HTMLElement>('[data-specialties]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const bar = root.querySelector<HTMLElement>('[data-progress]')!;
+    const controls = root.querySelector<HTMLElement>('[data-controls]')!;
+    const step = () => (track.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? track.clientWidth;
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+
+    function update() {
+      const max = track.scrollWidth - track.clientWidth;
+      const ratio = track.clientWidth / track.scrollWidth;
+      const pos = max > 0 ? track.scrollLeft / max : 0;
+      bar.style.width = `${Math.min(100, ratio * 100)}%`;
+      bar.style.transform = `translateX(${pos * (1 / ratio - 1) * 100}%)`;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      controls.hidden = max <= 2;
+    }
+    prev.addEventListener('click', () => track.scrollBy({ left: -(step() + gap()) }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() + gap() }));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>

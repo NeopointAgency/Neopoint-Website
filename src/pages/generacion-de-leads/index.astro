@@ -14,6 +14,7 @@ import Results from '../../components/sections/Results.astro';
 import Testimonials from '../../components/sections/Testimonials.astro';
 import FinalCta from '../../components/sections/FinalCta.astro';
 import Specialties from '../../components/sections/Specialties.astro';
+import AttractLeadsSection from '../../components/sections/AttractLeadsSection.astro';
 import { getProjects } from '../../lib/portfolio';
 import { site } from '../../data/site';
 
@@ -103,6 +104,8 @@ const jsonLd = [
       </ol>
     </div>
   </section>
+
+  <AttractLeadsSection />
 
   <Specialties eyebrow="Especialidades" title="Industrias donde ya sabemos qué funciona" description="Conocemos cómo compra la gente en estas industrias y armamos el embudo a su medida." />
 
