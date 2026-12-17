@@ -16,6 +16,8 @@ export type Specialty = {
   /** Texto de la tarjeta en el home */
   card: string;
   icon: IconName;
+  /** Color de la industria (#rrggbb): resplandor y acentos de su tarjeta en el home */
+  accent: string;
   seo: { title: string; description: string; serviceType: string; keywords: string[] };
   hero: { h1: string; lead: string; stats: [string, string][] };
   pains: { title: string; text: string }[];
@@ -43,6 +45,7 @@ export const specialties: Specialty[] = [
     audience: 'Desarrolladores, arquitectos e interioristas',
     card: 'Preventas, proyectos residenciales y de interiores. Prospectos con presupuesto, zona y fecha de compra antes de la primera llamada.',
     icon: 'building',
+    accent: '#c0703f',
     seo: {
       title: 'Marketing Inmobiliario para Desarrolladores, Arquitectos e Interioristas | Neopoint',
       description:
@@ -100,10 +103,10 @@ export const specialties: Specialty[] = [
       { label: 'Guía: Facebook Ads para inmobiliarias', href: '/guias/facebook-ads-para-inmobiliarias/' },
     ],
     cases: {
-      ids: ['morado-bienes-raices', 'invierte-terrenos', 'ciasa'],
+      ids: ['morado-bienes-raices', 'esphabit', 'invierte-terrenos', 'ciasa'],
       eyebrow: 'Casos inmobiliarios',
-      title: 'Inmobiliarias y constructoras que ya trabajan con nosotros',
-      description: 'Venta, preventa de terrenos y construcción: sitios y embudos que convierten visitas en citas.',
+      title: 'Inmobiliarias, desarrolladores y constructoras que ya trabajan con nosotros',
+      description: 'Venta, desarrollos de vivienda, preventa de terrenos y construcción: sitios y embudos que convierten visitas en citas.',
     },
     faqs: [
       { q: '¿Qué es el marketing inmobiliario?', a: 'Es atraer compradores para un desarrollo, un despacho de arquitectura o un estudio de interiores con anuncios, un sitio web y seguimiento. Nosotros lo enfocamos en una sola cosa: que lleguen citas con gente que tiene presupuesto y fecha para comprar.' },
@@ -115,11 +118,89 @@ export const specialties: Specialty[] = [
     ],
   },
   {
+    slug: 'industrial',
+    name: 'Sector Industrial',
+    audience: 'Fabricantes, distribuidores, logística y transporte',
+    card: 'Empresas que le venden a otras empresas. Sitios con catálogo y cotización en un paso, y prospectos de compras y planta que sí traen pedido.',
+    icon: 'factory',
+    accent: '#f2b705',
+    seo: {
+      title: 'Marketing Industrial y Páginas Web para Fabricantes, Distribuidores y Logística | Neopoint',
+      description:
+        'Marketing industrial B2B: sitios con catálogo y cotización, campañas en Google y Meta y seguimiento para fabricantes, distribuidores industriales, logística y transporte en México.',
+      serviceType: 'Marketing industrial',
+      keywords: ['marketing industrial', 'marketing B2B industrial', 'páginas web para empresas industriales', 'marketing para distribuidores', 'clientes para empresas de logística'],
+    },
+    hero: {
+      h1: 'Marketing industrial que trae cotizaciones, no solo visitas',
+      lead: 'Para fabricantes, distribuidores, empresas de logística y transporte. El comprador de planta busca ficha técnica, existencias y tiempos de entrega: le damos todo eso y un camino corto para pedir cotización.',
+      stats: [['Catálogo', 'por línea y descargable'], ['Cotización', 'en un paso, por WhatsApp'], ['B2B', 'compras, planta y mantenimiento']],
+    },
+    pains: [
+      { title: 'Un sitio que no vende', text: 'El comprador busca producto, ficha técnica y tiempos de entrega. Si tu sitio solo dice “calidad y servicio”, cotiza con otro.' },
+      { title: 'Todo depende del vendedor de campo', text: 'Los pedidos llegan por visitas y recomendaciones. Cuando el vendedor no sale a la calle, no entra pedido.' },
+      { title: 'Cotizaciones que no se cierran', text: 'Solicitudes sin volumen, sin fecha y sin empresa. Tu equipo pierde horas cotizando a quien solo compara precios.' },
+    ],
+    segments: [
+      {
+        icon: 'factory',
+        title: 'Fabricantes y manufactura',
+        text: 'Empaque, componentes, maquila y producto terminado para la industria.',
+        points: ['Catálogo por línea de producto con fichas técnicas', 'Filtro por volumen, frecuencia de compra y zona de entrega', 'Cotizaciones con lo que tu equipo necesita para responder'],
+      },
+      {
+        icon: 'box',
+        title: 'Distribuidores y comercializadoras',
+        text: 'Ferretería industrial, equipo de protección, refacciones y consumibles.',
+        points: ['Productos por categoría y marca, fáciles de encontrar en Google', 'Cotización y WhatsApp en cada producto', 'Campañas para compradores recurrentes, no compras de una vez'],
+      },
+      {
+        icon: 'truck',
+        title: 'Logística, transporte y maquinaria',
+        text: 'Fletes, transporte de carga, renta y venta de maquinaria y equipo.',
+        points: ['Rutas, unidades y capacidad explicadas en una página', 'Filtro por tipo de carga, origen y destino', 'Solicitudes listas para cotizar el mismo día'],
+      },
+    ],
+    steps: [
+      { title: 'Un sitio que responde lo que pregunta compras', text: 'Catálogo, fichas técnicas, cobertura y tiempos de entrega, con certificaciones y clientes que respaldan. Rápido en el celular del comprador.' },
+      { title: 'Campañas frente a quien compra', text: 'Google para quien busca tu producto hoy, y Meta para que gerentes de planta y de compras de tu zona te tengan presente.' },
+      { title: 'Cotización y seguimiento', text: 'Formulario corto con producto, volumen y fecha, aviso inmediato por WhatsApp y seguimiento hasta la orden de compra.' },
+    ],
+    includes: [
+      { icon: 'layers', title: 'Sitio con catálogo', description: 'Productos por categoría, fichas técnicas y catálogo descargable, listo para aparecer en Google.' },
+      { icon: 'target', title: 'Campañas en Google y Meta', description: 'Búsquedas de producto con intención de compra y presencia de marca en tu zona industrial.' },
+      { icon: 'funnel', title: 'Cotizador con filtro', description: 'Producto, volumen, empresa y fecha antes de que la solicitud llegue a tu equipo.' },
+      { icon: 'chart', title: 'Panel de resultados', description: 'Solicitudes de cotización, costo por solicitud y de dónde vienen. Sin métricas de vanidad.' },
+    ],
+    children: [
+      { label: 'Diseño web', href: '/diseno-web/' },
+      { label: 'Generación de leads', href: '/generacion-de-leads/' },
+      { label: 'Diseño web en Celaya', href: '/paginas-web-celaya/' },
+      { label: 'Diseño web en Querétaro', href: '/paginas-web-queretaro/' },
+      { label: 'Tiendas en línea', href: '/tiendas-en-linea/' },
+    ],
+    cases: {
+      ids: ['bajiopack', 'omniclean-robotics', 'epp', 'fragui', 'el-campeon', 'cano-transventas', 'sccl', 'cano-transportes'],
+      eyebrow: 'Casos industriales',
+      title: 'Fabricantes, distribuidores y transportistas que ya trabajan con nosotros',
+      description: 'Empaque, robótica, equipo de protección, ferretería, refacciones, maquinaria y logística: sitios hechos para venderle a otras empresas.',
+    },
+    faqs: [
+      { q: '¿Qué es el marketing industrial?', a: 'Es conseguir clientes para una empresa que le vende a otras empresas: fabricantes, distribuidores, logística o maquinaria. Se apoya en un sitio con catálogo, campañas frente a compradores y un proceso de cotización que no deja escapar solicitudes.' },
+      { q: '¿Sirve si solo le vendo a empresas?', a: 'Sí, para eso está pensado. El sitio y las campañas hablan con compras, planta y mantenimiento, y el formulario pide empresa, volumen y fecha para que tu equipo cotice solo lo que vale la pena.' },
+      { q: '¿Necesito una tienda en línea?', a: 'Casi nunca. La mayoría de las ventas industriales se cotizan. Armamos catálogo y cotización en un paso; si vendes consumibles con precio fijo, como equipo de protección, también podemos montar la tienda.' },
+      { q: '¿Trabajan con empresas del Bajío?', a: 'Sí. Nuestra base está en Celaya y trabajamos con empresas de Celaya, Querétaro y todo el corredor industrial del Bajío, además del resto de México y Estados Unidos.' },
+      adsFaq,
+      { q: '¿Cuánto tarda en verse resultado?', a: 'El sitio empieza a trabajar desde que se publica. Las campañas tienen unas semanas de aprendizaje y suelen estabilizarse entre el primer y el segundo mes.' },
+    ],
+  },
+  {
     slug: 'para-asesores-patrimoniales',
     name: 'Asesoría Patrimonial',
     audience: 'Seguros, retiro (PPR), inversión y despachos legales',
     card: 'Servicios que se venden con confianza. Citas con personas que ya saben qué buscan y tienen con qué contratarlo.',
     icon: 'shield',
+    accent: '#3a7bea',
     seo: {
       title: 'Marketing para Asesores Patrimoniales, Seguros y Abogados | Neopoint',
       description:
@@ -196,6 +277,7 @@ export const specialties: Specialty[] = [
     audience: 'Agencias de contenido, de leads y consultores',
     card: 'Para agencias que hacen marketing para todos menos para sí mismas. Un sistema propio que trae clientes cada mes.',
     icon: 'megaphone',
+    accent: '#9466ff',
     seo: {
       title: 'Captación de Clientes para Agencias de Marketing | Neopoint',
       description:
