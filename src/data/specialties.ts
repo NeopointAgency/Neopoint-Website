@@ -103,7 +103,7 @@ export const specialties: Specialty[] = [
       { label: 'Guía: Facebook Ads para inmobiliarias', href: '/guias/facebook-ads-para-inmobiliarias/' },
     ],
     cases: {
-      ids: ['morado-bienes-raices', 'esphabit', 'invierte-terrenos', 'ciasa'],
+      ids: ['morado-bienes-raices', 'esphabit', 'invierte-terrenos', 'orion-arquitectos', 'ciasa'],
       eyebrow: 'Casos inmobiliarios',
       title: 'Inmobiliarias, desarrolladores y constructoras que ya trabajan con nosotros',
       description: 'Venta, desarrollos de vivienda, preventa de terrenos y construcción: sitios y embudos que convierten visitas en citas.',
