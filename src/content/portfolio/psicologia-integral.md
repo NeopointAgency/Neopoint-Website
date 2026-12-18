@@ -2,6 +2,7 @@
 title: "Psicología Integral"
 category: website
 sector: "Sitio web · Salud"
+industry: salud
 order: 18
 featured: false
 cover: "../../assets/portfolio/psicologia-integral/1.webp"

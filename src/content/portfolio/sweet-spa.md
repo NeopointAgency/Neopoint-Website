@@ -2,6 +2,7 @@
 title: "Sweet Spa"
 category: website
 sector: "Sitio web móvil · Spa (Celaya)"
+industry: salud
 order: 0.5
 featured: false
 preview: mobile

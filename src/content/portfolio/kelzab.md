@@ -2,6 +2,7 @@
 title: "Kelzab"
 category: website
 sector: "Plataforma de cursos · Consultoría"
+industry: educacion
 order: 12
 featured: false
 url: "http://kelzab.neopoint.online/"

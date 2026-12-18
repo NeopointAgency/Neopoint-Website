@@ -2,6 +2,7 @@
 title: "Escuela de Acupuntura Neijing"
 category: website
 sector: "Agenda digital con pagos · Educación"
+industry: educacion
 order: 11
 featured: false
 url: "https://agendaneijing.neopoint.online/"

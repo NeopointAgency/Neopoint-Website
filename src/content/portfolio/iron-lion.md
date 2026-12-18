@@ -2,6 +2,7 @@
 title: "Iron Lion"
 category: website
 sector: "Sitio web · Seguridad privada"
+industry: servicios
 order: 19
 featured: false
 cover: "../../assets/portfolio/iron-lion/1.webp"

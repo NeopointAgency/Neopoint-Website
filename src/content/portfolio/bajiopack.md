@@ -2,6 +2,7 @@
 title: "Bajíopack"
 category: website
 sector: "Sitio web · Empaque industrial (Celaya)"
+industry: industria
 order: 0.3
 featured: true
 preview: desktop

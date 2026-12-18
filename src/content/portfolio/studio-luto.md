@@ -2,6 +2,7 @@
 title: "Studio Luto"
 category: website
 sector: "E-commerce · Cerámica artesanal"
+industry: consumo
 order: 5
 featured: true
 url: "https://studioluto.com/"

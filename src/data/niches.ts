@@ -117,7 +117,7 @@ export const niches: Niche[] = [
       ],
     },
     cases: {
-      ids: ['morado-bienes-raices', 'invierte-terrenos', 'ciasa'],
+      ids: ['morado-bienes-raices', 'esphabit', 'ciasa'],
       eyebrow: 'Casos inmobiliarios',
       title: 'Inmobiliarias y constructoras que ya trabajan con nosotros',
       description: 'Morado Bienes Raíces: “Mando el link y me agendan cita. Ya no me preguntan más información”.',
@@ -226,7 +226,7 @@ export const niches: Niche[] = [
       ],
     },
     cases: {
-      ids: ['milan-y-silva-abogados', 'worthy-seguros', 'inver-life'],
+      ids: ['cerp-legal', 'milan-y-silva-abogados', 'inver-life'],
       eyebrow: 'Servicios que se venden con confianza',
       title: 'Despachos y asesores que ya trabajan con nosotros',
       description: 'El mismo método que llena la agenda de asesores de seguros y retiro, aplicado a tu despacho.',
@@ -279,7 +279,7 @@ export const niches: Niche[] = [
       ],
     },
     cases: {
-      ids: ['worthy-seguros', 'inver-life'],
+      ids: ['worthy-seguros', 'inver-life', 'asesores-plan-de-retiro'],
       eyebrow: 'Casos de seguros y retiro',
       title: 'Asesores con la agenda llena',
       description: 'Números medidos en el sistema de seguimiento de cada cliente.',
@@ -332,7 +332,7 @@ export const niches: Niche[] = [
       ],
     },
     cases: {
-      ids: ['inver-life', 'worthy-seguros'],
+      ids: ['inver-life', 'asesores-plan-de-retiro', 'worthy-seguros'],
       eyebrow: 'Casos de retiro',
       title: 'Firmas de retiro con la agenda llena',
       description: 'Inver.life: +225 citas y 6 ventas cerradas de marzo a diciembre de 2026.',
@@ -384,7 +384,7 @@ export const niches: Niche[] = [
       ],
     },
     cases: {
-      ids: ['invierte-terrenos', 'morado-bienes-raices', 'ciasa'],
+      ids: ['invierte-terrenos', 'esphabit', 'morado-bienes-raices'],
       eyebrow: 'Casos inmobiliarios',
       title: 'Preventas y proyectos que ya trabajan con nosotros',
       description: 'Invierte Terrenos: más de 600 prospectos en más de un año colaborando.',
@@ -437,7 +437,7 @@ export const niches: Niche[] = [
       ],
     },
     cases: {
-      ids: ['ciasa', 'morado-bienes-raices', 'invierte-terrenos'],
+      ids: ['orion-arquitectos', 'ciasa', 'morado-bienes-raices'],
       eyebrow: 'Construcción e inmobiliario',
       title: 'Proyectos del sector que ya trabajan con nosotros',
     },

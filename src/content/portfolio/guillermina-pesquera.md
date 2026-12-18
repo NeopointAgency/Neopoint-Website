@@ -2,6 +2,7 @@
 title: "Guillermina Pesquera"
 category: website
 sector: "Galería de arte online"
+industry: arte
 order: 20
 featured: false
 url: "https://guillermina.neopoint.online/"

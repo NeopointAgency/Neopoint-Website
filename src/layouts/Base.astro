@@ -93,6 +93,7 @@ const schemas = [organization, website, ...jsonLd];
     <meta name="twitter:image" content={ogImageUrl} />
 
     <Font cssVariable="--font-rethink" preload />
+    <Font cssVariable="--font-fustat" />
 
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <Analytics />

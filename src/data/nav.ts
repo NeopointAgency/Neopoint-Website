@@ -20,6 +20,7 @@ export const footerNav = {
     { label: 'Portafolio', href: '/portafolio/' },
     { label: 'Nosotros', href: '/nosotros/' },
     { label: 'Guías', href: '/guias/' },
+    { label: site.attractleads.name, href: site.attractleads.url },
     { label: 'Agendar diagnóstico', href: site.bookingUrl },
   ],
   legal: [{ label: 'Política de privacidad', href: '/politica-privacidad/' }],

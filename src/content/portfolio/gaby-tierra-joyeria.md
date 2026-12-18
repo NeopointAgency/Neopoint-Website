@@ -2,6 +2,7 @@
 title: "Gaby Tierra Joyería"
 category: website
 sector: "E-commerce · Joyería"
+industry: consumo
 order: 2
 featured: true
 url: "https://joyeriagabytierra.com/"

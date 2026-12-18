@@ -6,7 +6,7 @@ import DevicePreview from './DevicePreview.astro';
 /** `badge` marca los proyectos que tienen testimonio en video. Los casos sin captura se compactan solos en tarjetas angostas (solo logo y titular). */
 interface Props { project: Project; eager?: boolean; badge?: boolean; sizes?: string; class?: string }
 const { project, eager = false, badge = false, sizes = '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw', class: className = '' } = Astro.props;
-const { title, sector, cover, logo, color, headline, results, preview, testimonial, tagline } = project.data;
+const { title, sector, cover, logo, logoOnDark, color, headline, results, preview, testimonial, tagline } = project.data;
 // Con titular, el primer resultado ya está dicho arriba: se muestran los tres siguientes
 const stats = headline ? results.slice(1, 4) : results.slice(0, 4);
 const href = projectHref(project);
@@ -20,7 +20,9 @@ const href = projectHref(project);
       <div class:list={['case-card @container relative isolate overflow-hidden text-white', color && 'case-card--brand']} style={color ? `--c:${color}` : undefined}>
         <div class="flex min-h-[19rem] flex-col justify-between gap-8 p-6 sm:aspect-[4/3] sm:min-h-0 sm:@max-[28rem]:gap-3 sm:@max-[28rem]:p-5 @[28rem]:p-8">
           <div class="flex items-center justify-between gap-4">
-            {logo ? (
+            {logo && logoOnDark ? (
+              <Image src={logo} alt={`Logo de ${title}`} height={160} format="webp" quality={90} loading="lazy" decoding="async" class="h-14 w-auto sm:@max-[28rem]:h-11" />
+            ) : logo ? (
               <span class="inline-flex h-12 items-center rounded-xl bg-white px-3.5 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)] sm:@max-[28rem]:h-10 sm:@max-[28rem]:px-3">
                 <Image src={logo} alt={`Logo de ${title}`} height={64} format="webp" quality={90} loading="lazy" decoding="async" class="h-7 w-auto" />
               </span>

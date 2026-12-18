@@ -2,6 +2,7 @@
 title: "Cano Transportes"
 category: website
 sector: "Sitio web · Transporte"
+industry: industria
 order: 21
 featured: false
 cover: "../../assets/portfolio/cano-transportes/1.webp"

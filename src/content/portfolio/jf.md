@@ -2,6 +2,7 @@
 title: "JF"
 category: website
 sector: "Sitio web · Galería de arte"
+industry: arte
 order: 1
 featured: true
 cover: "../../assets/portfolio/jf/1.webp"

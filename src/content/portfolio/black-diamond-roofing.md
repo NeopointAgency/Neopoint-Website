@@ -2,6 +2,7 @@
 title: "Black Diamond Roofing"
 category: website
 sector: "Sitio web · Techos (Portland, EE. UU.)"
+industry: inmobiliario
 order: 0.05
 featured: true
 preview: desktop

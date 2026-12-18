@@ -2,6 +2,7 @@
 title: "Agenda Holos888"
 category: website
 sector: "Agenda digital con pagos · Bienestar"
+industry: salud
 order: 8
 featured: false
 url: "https://agendaholos888.com/"

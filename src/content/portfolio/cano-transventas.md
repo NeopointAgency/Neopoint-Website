@@ -2,6 +2,7 @@
 title: "Cano Transventas"
 category: website
 sector: "Sitio web · Maquinaria y transporte"
+industry: industria
 order: 17
 featured: false
 url: "https://canotransventas.neopoint.online/"

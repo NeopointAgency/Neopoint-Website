@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { industryIds } from './data/industries';
 
 const portfolio = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
@@ -8,6 +9,8 @@ const portfolio = defineCollection({
       title: z.string(),
       category: z.enum(['website', 'funnel']),
       sector: z.string(),
+      /** Industria del cliente: agrupa el proyecto en su sección de /portafolio/ (ver src/data/industries.ts). */
+      industry: z.enum(industryIds),
       order: z.number(),
       featured: z.boolean().default(false),
       /** mockup = foto de laptop (proyectos anteriores); desktop = captura real con marco de navegador; mobile = captura de celular con marco de teléfono */
@@ -18,6 +21,8 @@ const portfolio = defineCollection({
       cover: image().optional(),
       /** Logo del cliente (sobre fondo transparente). Se muestra en una ficha blanca en los casos sin captura. */
       logo: image().optional(),
+      /** El logo es blanco (para fondo oscuro): se muestra sin la ficha blanca, directo sobre el color de marca. */
+      logoOnDark: z.boolean().default(false),
       /** Color de marca del cliente (#rrggbb): fondo de la tarjeta en los casos sin captura. */
       color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
       /** Titular grande de la tarjeta: el resultado en pocas palabras. Debe corresponder al primer resultado de la lista. */

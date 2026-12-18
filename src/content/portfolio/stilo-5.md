@@ -2,6 +2,7 @@
 title: "Stilo 5"
 category: website
 sector: "Catálogo digital · Retail"
+industry: consumo
 order: 15
 featured: false
 cover: "../../assets/portfolio/stilo-5/1.webp"

@@ -2,6 +2,7 @@
 title: "El Campeón"
 category: website
 sector: "Sitio web · Refacciones automotrices"
+industry: industria
 order: 3
 featured: true
 url: "https://elcampeonmx.com/"

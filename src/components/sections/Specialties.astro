@@ -1,11 +1,15 @@
 ---
 /**
- * Sección «Especialidades»: las tres industrias donde hacemos captación de clientes,
- * cada tarjeta enlaza a su landing (/marketing-<slug>/). `exclude` la usa la propia landing
- * para mostrar solo las otras dos.
+ * Sección «Especialidades»: las industrias donde hacemos captación de clientes.
+ * Cada tarjeta muestra un escaparate con sus proyectos reales (capturas o, en los funnels
+ * sin captura, logo y color de marca), el color de la industria y los casos enlazados.
+ * El título de la tarjeta enlaza a su landing (/marketing-<slug>/). `exclude` la usa la propia
+ * landing para mostrar solo las demás.
  */
+import { Image } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { specialties, specialtyHref } from '../../data/specialties';
+import { getProjects, projectHref, type Project } from '../../lib/portfolio';
 import { icons } from '../../lib/icons';
 
 interface Props {
@@ -15,36 +19,217 @@ interface Props {
   exclude?: string;
   class?: string;
 }
+const countWords = ['cero', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
 const {
   eyebrow = 'Especialidades',
-  title = 'Marketing para captar clientes en tres industrias',
+  title = `Marketing para captar clientes en ${countWords[specialties.length] ?? specialties.length} industrias`,
   description = 'Conocemos cómo compra el cliente de cada una. Por eso el anuncio, el filtro y el seguimiento llegan hechos a la medida.',
   exclude,
   class: className = '',
 } = Astro.props;
-const items = specialties.filter((s) => s.slug !== exclude);
+
+const all = await getProjects();
+const items = specialties
+  .filter((s) => s.slug !== exclude)
+  .map((s) => {
+    const cases = s.cases.ids.map((id) => all.find((p) => p.id === id)).filter((p): p is Project => p !== undefined);
+    return { s, cases, tiles: cases.slice(0, 3) };
+  });
+
+// Posición de cada pantalla en el escaparate según cuántas haya
+const slots: Record<number, string[]> = {
+  1: ['tile-solo'],
+  2: ['tile-main', 'tile-back'],
+  3: ['tile-main', 'tile-back', 'tile-front'],
+};
 ---
 
-<section class:list={['py-20 sm:py-28', className]} aria-labelledby="specialties-title">
+<section class:list={['ink-glow py-20 text-white sm:py-28', className]} aria-labelledby="specialties-title" data-specialties>
   <div class="container-x">
-    <SectionHeading id="specialties-title" {eyebrow} {title} {description} />
-    <ul class:list={['mt-12 grid gap-5', items.length > 2 ? 'lg:grid-cols-3' : 'md:grid-cols-2']} role="list">
-      {items.map((s) => (
-        <li class="reveal">
-          <a href={specialtyHref(s)} class="group card-surface card-hover flex h-full flex-col p-7">
-            <span class="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-paper text-text">
-              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[s.icon]} />
-            </span>
-            <h3 class="mt-6 text-xl font-semibold text-text">{s.name}</h3>
-            <p class="mt-1 text-sm font-medium text-muted">{s.audience}</p>
-            <p class="mt-4 leading-relaxed text-muted">{s.card}</p>
-            <span class="mt-auto inline-flex items-center gap-1.5 pt-6 text-[0.95rem] font-medium text-text">
-              Ver especialidad
-              <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
-            </span>
-          </a>
+    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <SectionHeading id="specialties-title" {eyebrow} {title} {description} tone="dark" />
+      <div class="flex items-center gap-2" data-controls>
+        <button type="button" class="slider-btn" data-prev aria-label="Especialidad anterior">
+          <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>
+        </button>
+        <button type="button" class="slider-btn" data-next aria-label="Siguiente especialidad">
+          <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <ul class="track -mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="list" data-track>
+      {items.map(({ s, cases, tiles }) => (
+        <li class="w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-[46%]">
+          <article class="group relative flex h-full flex-col overflow-hidden rounded-card border border-white/10 bg-[#161616] transition-[border-color,box-shadow] duration-500 hover:border-white/20 hover:shadow-[0_40px_80px_-40px_var(--a)]" style={`--a:${s.accent}`}>
+            <!-- Escaparate: los proyectos de la industria -->
+            <div class="stage relative isolate aspect-[16/10] overflow-hidden" aria-hidden="true">
+              <div class="stage-grid absolute inset-0 -z-10"></div>
+              <svg class="absolute -right-6 -top-6 -z-10 size-48 text-[var(--a)] opacity-[0.16]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
+
+              <div class="absolute left-5 top-5 z-40 flex items-center gap-2 sm:left-6 sm:top-6">
+                <span class="inline-flex size-9 items-center justify-center rounded-xl bg-[var(--a)] text-ink shadow-[0_8px_24px_-8px_var(--a)]">
+                  <svg class="size-[1.1rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={icons[s.icon]} />
+                </span>
+                <span class="rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-white/85 ring-1 ring-inset ring-white/15 backdrop-blur">
+                  {cases.length} {cases.length === 1 ? 'caso' : 'casos'}
+                </span>
+              </div>
+
+              {tiles.map((p, i) => {
+                const { cover, preview, logo, logoOnDark, color, headline, title: name } = p.data;
+                return (
+                  <div class:list={['tile absolute overflow-hidden rounded-[10px] shadow-[0_24px_50px_-20px_rgb(0_0_0/0.8)] ring-1 ring-white/10', slots[tiles.length][i]]}>
+                    {cover ? (
+                      <div class="bg-[#161616]">
+                        {preview === 'desktop' && (
+                          <div class="flex h-4 items-center gap-1 px-2 sm:h-5">
+                            <span class="size-1 rounded-full bg-white/25 sm:size-1.5"></span>
+                            <span class="size-1 rounded-full bg-white/25 sm:size-1.5"></span>
+                            <span class="size-1 rounded-full bg-white/25 sm:size-1.5"></span>
+                          </div>
+                        )}
+                        <Image src={cover} alt="" widths={[360, 720, 1080]} sizes="(min-width: 768px) 360px, 70vw" format="webp" quality={78} loading="lazy" decoding="async" class:list={['aspect-[16/10] w-full object-cover', preview === 'desktop' ? 'object-top' : 'object-center']} />
+                      </div>
+                    ) : (
+                      <div class="brand-tile flex aspect-[16/10] flex-col gap-[6%] p-[7%] text-white" style={`--c:${color ?? '#2a2a2a'}`}>
+                        {logo && logoOnDark ? (
+                          <Image src={logo} alt="" height={120} format="webp" quality={90} loading="lazy" decoding="async" class="h-9 w-fit sm:h-11" />
+                        ) : logo ? (
+                          <span class="inline-flex h-7 w-fit items-center rounded-md bg-white px-2 sm:h-8">
+                            <Image src={logo} alt="" height={48} format="webp" quality={90} loading="lazy" decoding="async" class="h-4 w-auto sm:h-5" />
+                          </span>
+                        ) : (
+                          <span class="text-sm font-semibold">{name}</span>
+                        )}
+                        <span class="line-clamp-3 max-w-[18ch] text-balance text-[clamp(0.95rem,7.5cqi,2.4rem)] font-semibold leading-[1.05] tracking-tight">{headline ?? name}</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <!-- Texto -->
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <h3 class="text-2xl font-semibold tracking-tight text-white">
+                <a href={specialtyHref(s)} class="after:absolute after:inset-0 after:z-0">{s.name}</a>
+              </h3>
+              <p class="mt-1 text-sm font-medium text-[var(--a)]">{s.audience}</p>
+              <p class="mt-4 leading-relaxed text-white/60">{s.card}</p>
+
+              {cases.length > 0 && (
+                <div class="relative z-10 mt-6">
+                  <p class="text-xs font-medium text-white/40">Casos</p>
+                  <ul class="mt-2 flex flex-wrap gap-1.5" role="list">
+                    {cases.map((p) => (
+                      <li>
+                        <a href={projectHref(p)} class="inline-flex rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-sm text-white/85 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white">{p.data.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <span class="mt-auto inline-flex items-center gap-1.5 pt-7 text-[0.95rem] font-medium text-white">
+                Ver especialidad
+                <svg class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </span>
+            </div>
+          </article>
         </li>
       ))}
     </ul>
+
+    <div class="mt-8 h-0.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+      <div class="h-full w-1/4 origin-left rounded-full bg-white/70 transition-[width,transform] duration-300" data-progress></div>
+    </div>
   </div>
 </section>
+
+<style>
+  /* En pantallas medianas y grandes el slider llega a los bordes de la ventana; las tarjetas se alinean con el contenido */
+  @media (min-width: 640px) {
+    .track {
+      --bleed: calc((100vw - min(100vw, 72rem)) / 2 + 2rem);
+      margin-inline: calc(var(--bleed) * -1);
+      padding-inline: var(--bleed);
+      scroll-padding-inline: var(--bleed);
+    }
+  }
+  .slider-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.08);
+    color: white;
+    transition: background-color 0.3s, opacity 0.3s, border-color 0.3s;
+  }
+  .slider-btn:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.3); }
+  .slider-btn:disabled { opacity: 0.35; cursor: default; }
+
+  /* Fondo del escaparate: casi negro con el resplandor del color de la industria */
+  .stage {
+    container-type: inline-size;
+    background:
+      radial-gradient(70% 80% at 85% 10%, color-mix(in oklab, var(--a), transparent 55%) 0%, transparent 70%),
+      radial-gradient(60% 60% at 10% 100%, color-mix(in oklab, var(--a), transparent 80%) 0%, transparent 70%),
+      #0d0d0d;
+  }
+  .stage-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(80% 80% at 50% 40%, black, transparent);
+  }
+  .brand-tile {
+    container-type: inline-size;
+    background:
+      radial-gradient(90% 70% at 100% 0%, color-mix(in oklab, var(--c), white 20%) 0%, transparent 60%),
+      linear-gradient(165deg, var(--c) 0%, color-mix(in oklab, var(--c), black 40%) 100%);
+  }
+
+  /* Acomodo de las pantallas */
+  .tile { transition: transform 0.7s var(--ease-out-expo); }
+  .tile-solo { left: 15%; right: 15%; bottom: -8%; z-index: 20; }
+  .tile-main { left: 6%; width: 64%; bottom: -10%; z-index: 20; }
+  .tile-back { right: 5%; width: 44%; top: 24%; z-index: 10; transform: rotate(3deg); opacity: 0.9; }
+  .tile-front { right: 8%; width: 38%; bottom: 7%; z-index: 30; transform: rotate(-2deg); }
+  .group:hover .tile-solo, .group:hover .tile-main { transform: translateY(-6px); }
+  .group:hover .tile-back { transform: rotate(0deg) translate(6px, -8px); }
+  .group:hover .tile-front { transform: rotate(0deg) translateY(-12px); }
+  @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+</style>
+
+<script>
+  // Slider: flechas que avanzan una tarjeta y barra de avance. El desplazamiento es nativo (scroll-snap).
+  document.querySelectorAll<HTMLElement>('[data-specialties]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const bar = root.querySelector<HTMLElement>('[data-progress]')!;
+    const controls = root.querySelector<HTMLElement>('[data-controls]')!;
+    const step = () => (track.firstElementChild as HTMLElement | null)?.getBoundingClientRect().width ?? track.clientWidth;
+    const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+
+    function update() {
+      const max = track.scrollWidth - track.clientWidth;
+      const ratio = track.clientWidth / track.scrollWidth;
+      const pos = max > 0 ? track.scrollLeft / max : 0;
+      bar.style.width = `${Math.min(100, ratio * 100)}%`;
+      bar.style.transform = `translateX(${pos * (1 / ratio - 1) * 100}%)`;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      controls.hidden = max <= 2;
+    }
+    prev.addEventListener('click', () => track.scrollBy({ left: -(step() + gap()) }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() + gap() }));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>

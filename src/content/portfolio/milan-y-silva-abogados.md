@@ -2,6 +2,7 @@
 title: "Milán y Silva Abogados"
 category: website
 sector: "Sitio web · Despacho legal"
+industry: seguros
 order: 9
 featured: false
 url: "https://milanysilvaabogados.com/"
