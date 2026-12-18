@@ -53,7 +53,9 @@ const { projects, eagerCount = 1, sizes = '(min-width: 1024px) 56vw, 100vw', cla
                   ? `background: linear-gradient(165deg, ${p.data.color} 0%, color-mix(in oklab, ${p.data.color}, black 22%) 55%, color-mix(in oklab, ${p.data.color}, black 48%) 100%)`
                   : 'background: radial-gradient(60% 80% at 50% 0%, rgba(151,239,73,0.22), transparent 70%), #0d0d0d'}
               >
-                {p.data.logo ? (
+                {p.data.logo && p.data.logoOnDark ? (
+                  <Image src={p.data.logo} alt={`Logo de ${p.data.title}`} height={160} format="webp" quality={90} loading="lazy" decoding="async" class="mb-2 h-12 w-fit sm:mb-4 sm:h-16" />
+                ) : p.data.logo ? (
                   <span class="inline-flex h-9 w-fit items-center rounded-lg bg-white px-3 sm:h-12 sm:rounded-xl sm:px-3.5">
                     <Image src={p.data.logo} alt={`Logo de ${p.data.title}`} height={64} format="webp" quality={90} loading="lazy" decoding="async" class="h-5 w-auto sm:h-7" />
                   </span>

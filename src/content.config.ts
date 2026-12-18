@@ -21,6 +21,8 @@ const portfolio = defineCollection({
       cover: image().optional(),
       /** Logo del cliente (sobre fondo transparente). Se muestra en una ficha blanca en los casos sin captura. */
       logo: image().optional(),
+      /** El logo es blanco (para fondo oscuro): se muestra sin la ficha blanca, directo sobre el color de marca. */
+      logoOnDark: z.boolean().default(false),
       /** Color de marca del cliente (#rrggbb): fondo de la tarjeta en los casos sin captura. */
       color: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
       /** Titular grande de la tarjeta: el resultado en pocas palabras. Debe corresponder al primer resultado de la lista. */

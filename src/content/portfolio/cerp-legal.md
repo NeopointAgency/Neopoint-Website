@@ -5,7 +5,9 @@ sector: "Funnel de diagnóstico · Defensa legal para médicos"
 industry: seguros
 order: 0.85
 featured: false
-color: "#24385b"
+logo: "../../assets/portfolio/cerp-legal/logo.png"
+logoOnDark: true
+color: "#1b2a45"
 headline: "+680 prospectos con diagnóstico legal"
 tagline: "Más de 680 prospectos respondieron un diagnóstico de riesgo legal médico y dejaron sus datos para que el despacho los contactara."
 results:

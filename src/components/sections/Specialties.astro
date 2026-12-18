@@ -77,7 +77,7 @@ const slots: Record<number, string[]> = {
               </div>
 
               {tiles.map((p, i) => {
-                const { cover, preview, logo, color, headline, title: name } = p.data;
+                const { cover, preview, logo, logoOnDark, color, headline, title: name } = p.data;
                 return (
                   <div class:list={['tile absolute overflow-hidden rounded-[10px] shadow-[0_24px_50px_-20px_rgb(0_0_0/0.8)] ring-1 ring-white/10', slots[tiles.length][i]]}>
                     {cover ? (
@@ -93,7 +93,9 @@ const slots: Record<number, string[]> = {
                       </div>
                     ) : (
                       <div class="brand-tile flex aspect-[16/10] flex-col gap-[6%] p-[7%] text-white" style={`--c:${color ?? '#2a2a2a'}`}>
-                        {logo ? (
+                        {logo && logoOnDark ? (
+                          <Image src={logo} alt="" height={120} format="webp" quality={90} loading="lazy" decoding="async" class="h-9 w-fit sm:h-11" />
+                        ) : logo ? (
                           <span class="inline-flex h-7 w-fit items-center rounded-md bg-white px-2 sm:h-8">
                             <Image src={logo} alt="" height={48} format="webp" quality={90} loading="lazy" decoding="async" class="h-4 w-auto sm:h-5" />
                           </span>
