@@ -1,0 +1,8 @@
+---
+import NicheLanding from '../../components/sections/NicheLanding.astro';
+import { niches } from '../../data/niches';
+
+const niche = niches.find((n) => n.path === '/paginas-web-para-asesores-financieros/')!;
+---
+
+<NicheLanding {niche} />

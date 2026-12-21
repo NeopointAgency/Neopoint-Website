@@ -191,6 +191,223 @@ export const niches: Niche[] = [
     ],
   },
 
+  {
+    path: '/paginas-web-industriales/',
+    parent: web,
+    seo: {
+      title: 'Páginas Web para Empresas Industriales y Distribuidores | Neopoint',
+      description: 'Páginas web industriales: catálogo por línea de producto, fichas técnicas y cotización en un paso para fabricantes, distribuidores y empresas de logística. Casos: Bajíopack, OmniClean y Fragui.',
+      serviceName: 'Páginas web para empresas industriales',
+    },
+    hero: {
+      eyebrow: 'Páginas web industriales',
+      h1: 'Páginas web industriales que traen cotizaciones',
+      lead: 'Para fabricantes, distribuidores y empresas de logística. El comprador de planta busca producto, ficha técnica y tiempos de entrega: tu sitio se los da y le deja pedir cotización en un paso.',
+      promises: [['Catálogo', 'por línea y descargable'], ['Fichas', 'técnicas y medidas claras'], ['Cotización', 'por WhatsApp o formulario']],
+    },
+    pains: {
+      eyebrow: 'Lo que pasa hoy',
+      title: 'Tu planta es moderna, tu página no',
+      items: [
+        { title: 'Un sitio que no dice qué vendes', text: '“Calidad, servicio y compromiso”, pero ni un producto con medidas. El comprador se va con quien sí le muestra el catálogo.' },
+        { title: 'Cotizaciones a ciegas', text: 'Llegan solicitudes sin producto, sin volumen y sin empresa. Tu equipo pierde horas preguntando lo básico.' },
+        { title: 'Todo depende del vendedor de campo', text: 'Si nadie sale a visitar, no entran pedidos. El sitio debería vender también cuando el vendedor no está.' },
+      ],
+    },
+    offer: {
+      eyebrow: 'Qué incluye',
+      title: 'Un sitio que trabaja como tu mejor vendedor',
+      items: [
+        { icon: 'layers', title: 'Catálogo por línea', text: 'Productos por categoría, aplicación o industria, con catálogo en PDF descargable para el área de compras.' },
+        { icon: 'box', title: 'Fichas técnicas', text: 'Medidas, materiales, presentaciones y mínimos de compra. Lo que hoy te preguntan por teléfono.' },
+        { icon: 'funnel', title: 'Cotización en un paso', text: 'Producto, volumen, empresa y fecha antes de que la solicitud llegue a tu equipo. Por formulario o WhatsApp.' },
+        { icon: 'search', title: 'Listo para Google', text: 'Una página por producto y por línea para aparecer cuando buscan lo que vendes en tu zona.' },
+      ],
+    },
+    cases: {
+      ids: ['bajiopack', 'omniclean-robotics', 'fragui'],
+      eyebrow: 'Casos industriales',
+      title: 'Fabricantes y distribuidores que ya trabajan con nosotros',
+      description: 'Bajíopack: “No lo veía tanto por el dinero. Lo que quería era un trabajo bien hecho.”',
+    },
+    related: [
+      { label: 'Marketing industrial', href: '/marketing-industrial/' },
+      { label: 'Tiendas en línea', href: '/tiendas-en-linea/' },
+      { label: 'Diseño web en Celaya', href: '/paginas-web-celaya/' },
+      { label: 'Diseño web', href: '/diseno-web/' },
+    ],
+    guide: { label: '¿Cuánto cuesta una página web en México?', href: '/guias/cuanto-cuesta-una-pagina-web-en-mexico/' },
+    faqs: [
+      webPrice,
+      { q: '¿Qué debe tener la página web de una empresa industrial?', a: 'Tus productos con fichas técnicas, las industrias que atiendes, tu cobertura y tiempos de entrega, certificaciones o clientes que te respaldan y una forma rápida de pedir cotización. Todo pensado para el comprador de planta, que no tiene tiempo de buscar.' },
+      { q: '¿Necesito tienda en línea?', a: 'Casi nunca: la mayoría de las ventas industriales se cotizan. Si vendes consumibles con precio fijo, como equipo de protección, podemos montar también la tienda.' },
+      { q: '¿Puedo actualizar el catálogo yo?', a: 'Sí. Te queda un panel para dar de alta productos, cambiar fichas y subir el catálogo en PDF sin depender de nosotros.' },
+      { q: '¿Me ayudan a conseguir clientes además del sitio?', a: 'Sí. Con campañas en Google para quien busca tu producto y un cotizador que filtra por volumen y empresa. Es nuestra especialidad de marketing industrial.' },
+    ],
+  },
+  {
+    path: '/paginas-web-para-constructoras/',
+    parent: web,
+    seo: {
+      title: 'Páginas Web para Constructoras y Arquitectos | Neopoint',
+      description: 'Páginas web para constructoras, despachos de arquitectura y contratistas: portafolio de obra con fotografía protagonista, proceso claro y cotización o cita desde el sitio. Casos: Orion Arquitectos, CIASA y AZAPRO.',
+      serviceName: 'Páginas web para constructoras y arquitectos',
+    },
+    hero: {
+      eyebrow: 'Páginas web para constructoras',
+      h1: 'Páginas web para constructoras y arquitectos que muestran la obra',
+      lead: 'Tu mejor argumento son los proyectos terminados. Un sitio donde la obra habla primero, el proceso se entiende y el cliente pide su cita o cotización sin dar vueltas.',
+      promises: [['Portafolio', 'obra con fotos protagonistas'], ['Proceso', 'tiempos y etapas claras'], ['Cita', 'o cotización desde el sitio']],
+    },
+    pains: {
+      eyebrow: 'Lo que pasa hoy',
+      title: 'Tus obras son buenas, pero nadie las ve',
+      items: [
+        { title: 'Proyectos solo en tu Instagram', text: 'El cliente que llega por recomendación busca tu sitio y no encuentra cómo trabajas ni qué has construido.' },
+        { title: 'Cotizaciones sin contexto', text: 'Piden precio sin terreno, sin metros y sin presupuesto. Respondes a todos igual y pocos avanzan.' },
+        { title: 'Parecer chico frente a la competencia', text: 'Haces obra de primer nivel, pero en internet te ves igual que cualquiera. La primera impresión decide.' },
+      ],
+    },
+    offer: {
+      eyebrow: 'Qué incluye',
+      title: 'Un sitio a la altura de tu obra',
+      items: [
+        { icon: 'building', title: 'Portafolio de proyectos', text: 'Residencial, comercial e industrial, con fotos y renders grandes y una ficha por proyecto.' },
+        { icon: 'ruler', title: 'Proceso explicado', text: 'De la primera reunión a la entrega: etapas, tiempos y qué necesitas tener listo.' },
+        { icon: 'funnel', title: 'Cotización con filtro', text: 'Tipo de proyecto, terreno, metros y presupuesto antes de la primera reunión.' },
+        { icon: 'search', title: 'Listo para Google', text: 'Páginas por servicio y por ciudad para aparecer cuando buscan constructora o arquitecto cerca.' },
+      ],
+    },
+    cases: {
+      ids: ['orion-arquitectos', 'ciasa', 'azapro-roofing'],
+      eyebrow: 'Casos de construcción',
+      title: 'Constructoras y despachos que ya trabajan con nosotros',
+      description: 'AZAPRO Roofing: “Trabajé con cuatro compañías diferentes. Con ustedes, cada dólar valió la pena.”',
+    },
+    related: [
+      { label: 'Marketing para arquitectos e interioristas', href: '/marketing-para-arquitectos/' },
+      { label: 'Páginas web para inmobiliarias', href: '/paginas-web-para-inmobiliarias/' },
+      { label: 'Marketing inmobiliario', href: '/marketing-inmobiliario/' },
+      { label: 'Diseño web', href: '/diseno-web/' },
+    ],
+    guide: { label: '¿Landing page o sitio web?', href: '/guias/landing-page-o-sitio-web/' },
+    faqs: [
+      webPrice,
+      { q: '¿Qué debe tener la página web de una constructora?', a: 'Proyectos terminados con buenas fotos, los servicios que ofreces, cómo es tu proceso, en qué zonas trabajas y una forma clara de pedir cita o cotización. Si tienes certificaciones o garantías, también.' },
+      { q: '¿Y si no tengo fotos profesionales de mis obras?', a: 'Usamos renders y las mejores fotos que tengas, y te decimos qué proyectos conviene fotografiar primero. Un buen portafolio puede crecer con el tiempo.' },
+      { q: '¿Sirve para contratistas y empresas de techos o remodelación?', a: 'Sí. AZAPRO Roofing, en Estados Unidos, es un ejemplo: páginas por zona de servicio, prueba de licencia y un botón para pedir inspección gratis.' },
+      { q: '¿Aparece en Google?', a: 'Sí. Cada servicio y cada ciudad tiene su página, así que puedes aparecer cuando buscan “constructora en tu ciudad” y no solo con tu nombre.' },
+    ],
+  },
+  {
+    path: '/paginas-web-para-asesores-financieros/',
+    parent: web,
+    seo: {
+      title: 'Páginas Web para Asesores Financieros y de Seguros | Neopoint',
+      description: 'Páginas web para asesores financieros, de seguros y de planes de retiro: tu propuesta clara, confianza a la vista y citas agendadas desde la página. Casos reales: Inver.life y asesores de retiro.',
+      serviceName: 'Páginas web para asesores financieros',
+    },
+    hero: {
+      eyebrow: 'Páginas web para asesores financieros',
+      h1: 'Páginas web para asesores financieros que llenan la agenda',
+      lead: 'Seguros, planes de retiro e inversión. Una página que explica lo que haces sin tecnicismos, genera confianza y deja al prospecto agendar su cita en el mismo paso.',
+      promises: [['Claridad', 'tu servicio sin tecnicismos'], ['Confianza', 'trayectoria y respaldo'], ['Citas', 'agendadas desde la página']],
+    },
+    pains: {
+      eyebrow: 'Lo que pasa hoy',
+      title: 'Vendes confianza, pero tu presencia digital no la transmite',
+      items: [
+        { title: 'Tu mercado natural se acabó', text: 'Familiares y conocidos ya te dijeron que sí o que no. Necesitas gente nueva que no te conoce.' },
+        { title: 'Prospectos que no llegan a la cita', text: 'Piden información, les escribes y desaparecen. Entre el interés y la cita se pierde casi todo.' },
+        { title: 'Un tema que nadie busca', text: 'Todos saben que necesitan un plan de retiro o un seguro, pero pocos lo buscan. Tu página tiene que despertar la urgencia sin asustar.' },
+      ],
+    },
+    offer: {
+      eyebrow: 'Qué incluye',
+      title: 'Una página que agenda por ti',
+      items: [
+        { icon: 'shield', title: 'Tu propuesta clara', text: 'Qué resuelves, para quién y cómo trabajas, en lenguaje que cualquiera entiende.' },
+        { icon: 'users', title: 'Confianza a la vista', text: 'Tu trayectoria, la institución que te respalda y testimonios de clientes.' },
+        { icon: 'clock', title: 'Agenda integrada', text: 'El prospecto elige día y hora y llega a la cita con su contexto, no como una lista de teléfonos.' },
+        { icon: 'piggy', title: 'Diagnóstico o calculadora', text: 'Una herramienta corta, como un cálculo de retiro, que filtra y engancha antes de la cita.' },
+      ],
+    },
+    cases: {
+      ids: ['inver-life', 'asesores-plan-de-retiro', 'worthy-seguros'],
+      eyebrow: 'Casos de asesores financieros',
+      title: 'Asesores con la agenda llena',
+      description: 'Más de 225 citas para una firma de retiro y 71 citas para cuatro asesores independientes, medidas en el sistema de seguimiento.',
+    },
+    related: [
+      { label: 'Asesores financieros y patrimoniales', href: '/marketing-para-asesores-patrimoniales/' },
+      { label: 'Prospectos para planes de retiro', href: '/prospectos-para-planes-de-retiro/' },
+      { label: 'Marketing para agentes de seguros', href: '/marketing-para-agentes-de-seguros/' },
+      { label: 'Diseño web', href: '/diseno-web/' },
+    ],
+    guide: { label: 'Cómo conseguir prospectos de seguros', href: '/guias/como-conseguir-prospectos-de-seguros/' },
+    faqs: [
+      webPrice,
+      { q: '¿Necesito una página si trabajo con una aseguradora o institución?', a: 'Sí. La página de la institución vende la marca; la tuya vende a la persona que va a atender al cliente. Es lo que hace que te elijan a ti.' },
+      { q: '¿Qué tan rápido se agendan citas?', a: 'Con anuncios funcionando, las primeras citas suelen llegar en las primeras semanas. En nuestros casos, entre uno de cada dos y tres de cada cuatro prospectos terminan agendando.' },
+      { q: '¿Cumple con las reglas de Meta y Google para servicios financieros?', a: 'Sí. Los textos de la página y de los anuncios se arman dentro de las reglas de cada plataforma para que no te rechacen las campañas.' },
+      adsBudget,
+    ],
+  },
+  {
+    path: '/paginas-web-para-clinicas/',
+    parent: web,
+    seo: {
+      title: 'Páginas Web para Clínicas, Consultorios y Terapeutas | Neopoint',
+      description: 'Páginas web para clínicas, consultorios y terapeutas: servicios explicados, confianza a la vista y citas agendadas en línea, con pagos si los necesitas. Casos: Psicología Integral, Sweet Spa y Holos888.',
+      serviceName: 'Páginas web para clínicas y consultorios',
+    },
+    hero: {
+      eyebrow: 'Páginas web para clínicas',
+      h1: 'Páginas web para clínicas y consultorios con agenda en línea',
+      lead: 'Para médicos, psicólogos, terapeutas y centros de bienestar. Tus servicios explicados con claridad, quién atiende y una agenda donde el paciente reserva, y si quieres, paga, sin llamar.',
+      promises: [['Servicios', 'explicados sin tecnicismos'], ['Agenda', 'citas en línea 24/7'], ['Pagos', 'anticipo o pago completo']],
+    },
+    pains: {
+      eyebrow: 'Lo que pasa hoy',
+      title: 'Tu agenda depende de que contestes el teléfono',
+      items: [
+        { title: 'Citas solo por WhatsApp', text: 'Pasas el día respondiendo horarios y precios entre consulta y consulta. Los mensajes de la noche se quedan sin respuesta.' },
+        { title: 'Pacientes que no llegan', text: 'Reservan sin compromiso y no se presentan. Cada hueco en la agenda es ingreso perdido.' },
+        { title: 'Poca confianza en línea', text: 'El paciente te busca antes de su primera cita. Si no encuentra quién eres ni cómo trabajas, elige a otro.' },
+      ],
+    },
+    offer: {
+      eyebrow: 'Qué incluye',
+      title: 'Una página que cuida tu agenda',
+      items: [
+        { icon: 'heart', title: 'Servicios y tratamientos', text: 'Qué atiendes, cómo es la primera consulta y cuánto dura, explicado para el paciente.' },
+        { icon: 'clock', title: 'Agenda en línea', text: 'El paciente ve tus horarios reales y reserva a cualquier hora, con recordatorios automáticos.' },
+        { icon: 'shield', title: 'Pagos y anticipos', text: 'Cobro de anticipo o consulta completa al reservar, para que las citas se respeten.' },
+        { icon: 'users', title: 'Quién atiende', text: 'Tu formación, tu equipo y tu enfoque. Lo que el paciente necesita para confiar antes de llegar.' },
+      ],
+    },
+    cases: {
+      ids: ['psicologia-integral', 'sweet-spa', 'agenda-holos888'],
+      eyebrow: 'Casos de salud y bienestar',
+      title: 'Consultorios y centros de bienestar que ya trabajan con nosotros',
+      description: 'Sitios y agendas digitales con pagos para terapeutas, spas y centros de bienestar.',
+    },
+    related: [
+      { label: 'Diseño web', href: '/diseno-web/' },
+      { label: 'Generación de leads', href: '/generacion-de-leads/' },
+      { label: 'Diseño web en Celaya', href: '/paginas-web-celaya/' },
+      { label: 'Diseño web en Querétaro', href: '/paginas-web-queretaro/' },
+    ],
+    guide: { label: '¿Cuánto cuesta una página web en México?', href: '/guias/cuanto-cuesta-una-pagina-web-en-mexico/' },
+    faqs: [
+      webPrice,
+      { q: '¿Puedo cobrar la consulta al reservar?', a: 'Sí. Puedes pedir un anticipo o el pago completo con tarjeta al agendar. Reduce mucho las faltas.' },
+      { q: '¿Se conecta con mi calendario?', a: 'Sí. La agenda se sincroniza con tu Google Calendar para que no se crucen citas, y manda recordatorios al paciente.' },
+      { q: '¿Qué pasa con los datos de mis pacientes?', a: 'El sitio lleva aviso de privacidad y solo pide los datos necesarios para la cita. No publicamos información de pacientes.' },
+      { q: '¿Aparece en Google?', a: 'Sí. Cada servicio tiene su página, así que puedes aparecer cuando buscan “psicólogo” o “fisioterapeuta en tu ciudad”, no solo con tu nombre.' },
+    ],
+  },
+
   // ───────────── Marketing por giro ─────────────
   {
     path: '/marketing-para-abogados/',
