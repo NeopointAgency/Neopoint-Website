@@ -98,6 +98,7 @@ export const specialties: Specialty[] = [
       { label: 'Marketing para desarrolladores inmobiliarios', href: '/marketing-para-desarrolladores-inmobiliarios/' },
       { label: 'Marketing para arquitectos e interioristas', href: '/marketing-para-arquitectos/' },
       { label: 'Páginas web para inmobiliarias', href: '/paginas-web-para-inmobiliarias/' },
+      { label: 'Páginas web para constructoras y arquitectos', href: '/paginas-web-para-constructoras/' },
       { label: 'Marketing inmobiliario en Querétaro', href: '/marketing-inmobiliario-queretaro/' },
       { label: 'Guía: ¿cuánto cuesta un lead inmobiliario?', href: '/guias/cuanto-cuesta-un-lead-inmobiliario/' },
       { label: 'Guía: Facebook Ads para inmobiliarias', href: '/guias/facebook-ads-para-inmobiliarias/' },
@@ -173,6 +174,7 @@ export const specialties: Specialty[] = [
       { icon: 'chart', title: 'Panel de resultados', description: 'Solicitudes de cotización, costo por solicitud y de dónde vienen. Sin métricas de vanidad.' },
     ],
     children: [
+      { label: 'Páginas web industriales', href: '/paginas-web-industriales/' },
       { label: 'Diseño web', href: '/diseno-web/' },
       { label: 'Generación de leads', href: '/generacion-de-leads/' },
       { label: 'Diseño web en Celaya', href: '/paginas-web-celaya/' },
@@ -254,6 +256,7 @@ export const specialties: Specialty[] = [
       { label: 'Prospectos para planes de retiro', href: '/prospectos-para-planes-de-retiro/' },
       { label: 'Marketing para abogados', href: '/marketing-para-abogados/' },
       { label: 'Páginas web para abogados', href: '/paginas-web-para-abogados/' },
+      { label: 'Páginas web para asesores financieros', href: '/paginas-web-para-asesores-financieros/' },
       { label: 'Guía: cómo conseguir prospectos de seguros', href: '/guias/como-conseguir-prospectos-de-seguros/' },
     ],
     cases: {
