@@ -1,0 +1,55 @@
+---
+/** Posicionamiento: qué no somos, qué sí somos y los tres pilares (estrategia, criterio, experiencia). */
+import SectionHeading from '../ui/SectionHeading.astro';
+import FeatureGrid from '../ui/FeatureGrid.astro';
+import { icons } from '../../lib/icons';
+
+const notUs = ['Hacer una página y desaparecer', 'Subir posts para “tener presencia”', 'Reportarte likes, alcance y clics'];
+const us = ['Partir de una meta de ventas', 'Elegir los canales que la consiguen', 'Medir prospectos, citas y ventas'];
+
+const pillars = [
+  { icon: icons.compass, title: 'Estrategia', description: 'Empezamos por tu meta de ventas, no por el canal. Primero el número; después decidimos si hace falta una web, anuncios o un embudo.' },
+  { icon: icons.target, title: 'Criterio', description: 'Te decimos qué no hacer. Más de un millón de pesos invertidos en pauta nos enseñaron dónde se tira el dinero y dónde sí regresa.' },
+  { icon: icons.chart, title: 'Experiencia', description: 'Más de cinco años, más de 60 negocios y más de 20 mil prospectos. No experimentamos con tu presupuesto: aplicamos lo que ya funcionó.' },
+];
+---
+
+<section class="bg-paper py-20 sm:py-28" aria-labelledby="approach-title">
+  <div class="container-x">
+    <SectionHeading
+      id="approach-title"
+      eyebrow="Qué somos"
+      title="No somos la agencia de las páginas ni de las redes"
+      description="Somos la agencia que consigue nuevas ventas con los medios digitales. Cuando cada venta vale mucho, no necesitas más likes ni más leads: necesitas a los prospectos correctos y un seguimiento que cierre."
+    />
+
+    <div class="reveal mt-12 grid gap-4 md:grid-cols-2">
+      <div class="rounded-card border border-line p-6 sm:p-7">
+        <p class="text-sm font-medium text-muted">Lo que no hacemos</p>
+        <ul class="mt-4 space-y-3" role="list">
+          {notUs.map((t) => (
+            <li class="flex items-start gap-3 text-muted">
+              <svg class="mt-1 size-4 shrink-0 opacity-60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+              <span class="line-through decoration-1">{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-card bg-ink p-6 text-white sm:p-7">
+        <p class="text-sm font-medium text-white/55">Lo que sí hacemos</p>
+        <ul class="mt-4 space-y-3" role="list">
+          {us.map((t) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-1 grid size-4 shrink-0 place-items-center rounded-full bg-lime text-ink" aria-hidden="true">
+                <svg class="size-2.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+              </span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-4"><FeatureGrid items={pillars} cols={3} /></div>
+  </div>
+</section>

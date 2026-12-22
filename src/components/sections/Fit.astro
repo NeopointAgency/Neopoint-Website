@@ -1,0 +1,56 @@
+---
+/** Para quién es: negocios de ticket alto que ya intentaron o ya están en movimiento digital. */
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const yes = [
+  'Vendes un producto o servicio de ticket alto: cada venta vale mucho y requiere confianza.',
+  'Ya invertiste en web, anuncios o redes, o ya tienes algo corriendo.',
+  'Te llegan likes o prospectos, pero no las ventas que esperabas.',
+  'Tienes quién atienda y cierre: tú o tu equipo comercial.',
+  'Quieres medir en ventas, no en alcance.',
+];
+const no = [
+  'Buscas solo una página bonita o alguien que suba posts.',
+  'Vendes productos de bajo precio que dependen de volumen.',
+  'Todavía no has dado ningún paso en digital ni validado tu oferta.',
+  'Esperas ventas sin darle seguimiento a los prospectos.',
+];
+---
+
+<section class="bg-paper-soft py-20 sm:py-28" aria-labelledby="fit-title">
+  <div class="container-x">
+    <SectionHeading
+      id="fit-title"
+      eyebrow="Para quién es"
+      title="Para negocios de ticket alto que ya están en digital"
+      description="Si ya invertiste en web, anuncios o redes y no ves las ventas, no te falta “más presencia”. Te falta una estrategia que conecte cada peso con una venta. Ahí entramos."
+    />
+
+    <div class="reveal mt-12 grid gap-4 lg:grid-cols-12">
+      <div class="rounded-card bg-ink p-6 text-white sm:p-8 lg:col-span-7">
+        <p class="text-sm font-medium text-white/55">Es para ti si…</p>
+        <ul class="mt-5 space-y-4" role="list">
+          {yes.map((t) => (
+            <li class="flex items-start gap-3 text-[1.05rem] leading-snug">
+              <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-lime text-ink" aria-hidden="true">
+                <svg class="size-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9" /></svg>
+              </span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="card-surface rounded-card border p-6 sm:p-8 lg:col-span-5">
+        <p class="text-sm font-medium text-muted">No es para ti si…</p>
+        <ul class="mt-5 space-y-4" role="list">
+          {no.map((t) => (
+            <li class="flex items-start gap-3 leading-snug text-muted">
+              <svg class="mt-1 size-4 shrink-0 opacity-60" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

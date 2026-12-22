@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import HomeHero from '../components/sections/HomeHero.astro';
 import ClientsMarquee from '../components/sections/ClientsMarquee.astro';
+import Approach from '../components/sections/Approach.astro';
+import Fit from '../components/sections/Fit.astro';
 import Services from '../components/sections/Services.astro';
 import Specialties from '../components/sections/Specialties.astro';
 import HowWeWork from '../components/sections/HowWeWork.astro';
@@ -16,9 +18,9 @@ import { site } from '../data/site';
 import { services } from '../data/home';
 import { specialties } from '../data/specialties';
 
-const title = 'Agencia de Marketing Digital en México | Neopoint';
+const title = 'Agencia de Marketing Digital para Ticket Alto | Neopoint';
 const description =
-  'Sitios web que venden y campañas que llenan tu agenda. Marketing que trae clientes, no likes. Más de 60 negocios y 20 mil clientes potenciales generados.';
+  'Agencia de marketing digital para productos y servicios de ticket alto que ya están en digital y no ven ventas. Estrategia, criterio y experiencia de +60 negocios. Trabajamos por resultados.';
 
 const jsonLd = [
   {
@@ -46,8 +48,14 @@ const jsonLd = [
 <Base {title} {description} {jsonLd} headerTone="dark">
   <HomeHero />
   <ClientsMarquee />
+  <Approach />
+  <Fit />
   <Services />
-  <Specialties />
+  <Specialties
+    eyebrow="Industrias de ticket alto"
+    title="Donde cada venta vale mucho, ya sabemos qué funciona"
+    description="Ciclos de venta largos, varias conversaciones y mucha confianza en juego. Conocemos cómo compra el cliente de cada industria y armamos el anuncio, el filtro y el seguimiento a su medida."
+  />
   <HowWeWork />
   <AttractLeadsSection />
   <Portfolio />
