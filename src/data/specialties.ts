@@ -182,7 +182,7 @@ export const specialties: Specialty[] = [
       { label: 'Tiendas en línea', href: '/tiendas-en-linea/' },
     ],
     cases: {
-      ids: ['bajiopack', 'omniclean-robotics', 'epp', 'fragui', 'el-campeon', 'cano-transventas', 'sccl', 'cano-transportes'],
+      ids: ['bajiopack', 'tecno-carel', 'omniclean-robotics', 'epp', 'fragui', 'el-campeon', 'cano-transventas', 'sccl', 'cano-transportes'],
       eyebrow: 'Casos industriales',
       title: 'Fabricantes, distribuidores y transportistas que ya trabajan con nosotros',
       description: 'Empaque, robótica, equipo de protección, ferretería, refacciones, maquinaria y logística: sitios hechos para venderle a otras empresas.',

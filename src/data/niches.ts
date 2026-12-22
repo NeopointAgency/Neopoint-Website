@@ -225,7 +225,7 @@ export const niches: Niche[] = [
       ],
     },
     cases: {
-      ids: ['bajiopack', 'omniclean-robotics', 'fragui'],
+      ids: ['bajiopack', 'tecno-carel', 'omniclean-robotics'],
       eyebrow: 'Casos industriales',
       title: 'Fabricantes y distribuidores que ya trabajan con nosotros',
       description: 'Bajíopack: “No lo veía tanto por el dinero. Lo que quería era un trabajo bien hecho.”',
