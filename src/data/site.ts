@@ -2,9 +2,9 @@ export const site = {
   name: 'Neopoint',
   legalName: 'Neopoint Digital Marketing Studio',
   url: 'https://www.neopoint.mx',
-  tagline: 'Marketing con dirección | Leads con intención',
+  tagline: 'Estrategia con criterio | Ventas con resultados',
   description:
-    'Neopoint es un estudio de marketing digital en México. Diseñamos sitios web que convierten y campañas de generación de leads con resultados medibles para negocios en LATAM y USA.',
+    'Neopoint es una agencia de marketing digital en México para productos y servicios de ticket alto. Con estrategia, criterio y experiencia, convertimos la inversión digital en ventas nuevas para negocios en México, LATAM y USA. Trabajamos por resultados.',
   locale: 'es_MX',
   lang: 'es-MX',
   location: 'México | Clientes en LATAM & USA',

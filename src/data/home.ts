@@ -3,8 +3,8 @@ import type { ImageMetadata } from 'astro';
 // ---------- Métricas ----------
 export const heroStats = [
   { value: '+20k', label: 'Clientes potenciales generados' },
-  { value: '+60', label: 'Proyectos terminados' },
-  { value: '+1 mill', label: 'Pesos invertidos en pauta' },
+  { value: '+60', label: 'Negocios impulsados' },
+  { value: '+1 mill', label: 'De pesos invertidos en pauta' },
 ];
 
 export const resultStats = [
@@ -15,20 +15,21 @@ export const resultStats = [
 ];
 
 // ---------- Servicios ----------
+// El orden importa: Services.astro asigna la gráfica por posición.
 export const services = [
-  {
-    title: 'Diseño Web',
-    href: '/diseno-web/',
-    description:
-      'Un sitio que responde las dudas de tu cliente, carga rápido y lleva a una sola acción. Tu primera página en línea en 10 días.',
-    bullets: ['Primera página en 10 días', 'Sistema para agendar', 'Un año de soporte y panel'],
-  },
   {
     title: 'Generación de Leads',
     href: '/generacion-de-leads/',
     description:
-      'Campañas en Meta y Google con embudos que filtran y califican. A ti solo llegan los que sí quieren comprar.',
-    bullets: ['Meta y Google Ads', 'Embudos que califican', 'Seguimiento hasta la cita'],
+      'Campañas en Meta y Google con embudos que filtran y califican, y seguimiento hasta que el prospecto compra. Medimos costo por cliente, no por clic.',
+    bullets: ['Meta y Google Ads', 'Embudos que califican', 'Seguimiento hasta la venta'],
+  },
+  {
+    title: 'Diseño Web',
+    href: '/diseno-web/',
+    description:
+      'Tu sitio como un vendedor más: responde las dudas, genera confianza y lleva a una sola acción. Lo construimos cuando la estrategia lo pide, no por default.',
+    bullets: ['Pensado para convertir', 'Primera página en 10 días', 'Medido en citas, no en visitas'],
   },
 ];
 

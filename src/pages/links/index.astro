@@ -13,15 +13,15 @@ import { icons } from '../../lib/icons';
 import { site } from '../../data/site';
 
 const title = 'Neopoint | Links';
-const description = 'Escríbenos por WhatsApp, agenda tu diagnóstico gratis o conoce nuestro trabajo.';
+const description = 'Conseguimos ventas con medios digitales. Escríbenos por WhatsApp, agenda tu diagnóstico gratis o conoce nuestro trabajo.';
 
 const waFallback = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola, vengo de Instagram y quiero información de Neopoint')}`;
 
 type Link = { label: string; hint: string; href: string; icon: string; external?: boolean };
 
 const links: Link[] = [
-  { label: 'Agendar diagnóstico gratis', hint: '30 min para revisar tu web y tus anuncios', href: site.bookingUrl, icon: icons.clock },
-  { label: 'Ver portafolio', hint: 'Sitios y campañas de nuestros clientes', href: '/portafolio/', icon: icons.layers },
+  { label: 'Agendar diagnóstico de ventas gratis', hint: '30 min para revisar de dónde pueden salir tus próximas ventas', href: site.bookingUrl, icon: icons.clock },
+  { label: 'Ver portafolio', hint: 'Casos reales de nuestros clientes', href: '/portafolio/', icon: icons.layers },
   { label: 'Diseño web', hint: 'Páginas web que sí venden', href: '/diseno-web/', icon: icons.brush },
   { label: 'Generación de leads', hint: 'Prospectos calificados con anuncios y embudos', href: '/generacion-de-leads/', icon: icons.funnel },
   { label: 'Guías gratis', hint: 'Lo que hay que saber antes de invertir', href: '/guias/', icon: icons.compass },
